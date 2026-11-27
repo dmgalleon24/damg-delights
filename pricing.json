@@ -1,0 +1,171 @@
+{
+  "brandName": "DAM'G Delights",
+  "facebookUrl": "https://www.facebook.com/profile.php?id=61555746901723",
+  "currency": "PHP",
+  "downpaymentRate": 0.5,
+  "sections": [
+    {
+      "id": "bento-combos-cupcakes",
+      "title": "Bento Cakes, Combos & Cupcakes",
+      "items": [
+        {
+          "id": "bento-solo-4x2",
+          "name": "Solo Bento Cake",
+          "dimensions": "4x2",
+          "dimensionsLabel": "4x2 in",
+          "details": "4x2",
+          "price": 200
+        },
+        {
+          "id": "bento-special-4x2",
+          "name": "Special Bento Cake",
+          "dimensions": "4x2",
+          "dimensionsLabel": "4x2 in (Transparent/Cake Box)",
+          "details": "4x2, Transparent/Cake Box",
+          "price": 250
+        },
+        {
+          "id": "bento-combo-4x2",
+          "name": "Bento Cake Combo",
+          "dimensions": "4x2 + 8 cupcakes",
+          "dimensionsLabel": "4x2 cake + 8 cupcakes",
+          "details": "4x2 cake + 8 cupcakes",
+          "price": 400
+        },
+        {
+          "id": "cupcakes-12pcs-3oz",
+          "name": "Cupcakes",
+          "dimensions": "12 pcs / 1 doz., 3oz size",
+          "dimensionsLabel": "12 pcs / 1 doz. (3oz)",
+          "details": "12 pcs / 1 doz., 3oz size",
+          "price": 300
+        }
+      ]
+    },
+    {
+      "id": "custom-round-cakes",
+      "title": "Custom Round Cakes (Width x Height)",
+      "series": [
+        {
+          "id": "series-4in",
+          "title": "4-inch Series",
+          "diameterInches": 4,
+          "items": [
+            {
+              "id": "round-4x3",
+              "name": "4-inch Custom Round Cake (4x3)",
+              "dimensions": "4x3",
+              "widthInches": 4,
+              "heightInches": 3,
+              "price": 250
+            },
+            {
+              "id": "round-4x4",
+              "name": "4-inch Custom Round Cake (4x4)",
+              "dimensions": "4x4",
+              "widthInches": 4,
+              "heightInches": 4,
+              "price": 300
+            },
+            {
+              "id": "round-4x5",
+              "name": "4-inch Custom Round Cake (4x5)",
+              "dimensions": "4x5",
+              "widthInches": 4,
+              "heightInches": 5,
+              "price": 350
+            },
+            {
+              "id": "round-4x6",
+              "name": "4-inch Custom Round Cake (4x6)",
+              "dimensions": "4x6",
+              "widthInches": 4,
+              "heightInches": 6,
+              "price": 400
+            }
+          ]
+        },
+        {
+          "id": "series-6in",
+          "title": "6-inch Series",
+          "diameterInches": 6,
+          "items": [
+            {
+              "id": "round-6x3",
+              "name": "6-inch Regular Cake (6x3)",
+              "dimensions": "6x3",
+              "labelNote": "Regular Cake",
+              "widthInches": 6,
+              "heightInches": 3,
+              "price": 400
+            },
+            {
+              "id": "round-6x4",
+              "name": "6-inch Custom Round Cake (6x4)",
+              "dimensions": "6x4",
+              "widthInches": 6,
+              "heightInches": 4,
+              "price": 600
+            },
+            {
+              "id": "round-6x5",
+              "name": "6-inch Custom Round Cake (6x5)",
+              "dimensions": "6x5",
+              "widthInches": 6,
+              "heightInches": 5,
+              "price": 700
+            },
+            {
+              "id": "round-6x6",
+              "name": "6-inch Custom Round Cake (6x6)",
+              "dimensions": "6x6",
+              "widthInches": 6,
+              "heightInches": 6,
+              "price": 800
+            }
+          ]
+        },
+        {
+          "id": "series-8in",
+          "title": "8-inch Series",
+          "diameterInches": 8,
+          "items": [
+            {
+              "id": "round-8x3",
+              "name": "8-inch Jumbo Flat Cake (8x3)",
+              "dimensions": "8x3",
+              "labelNote": "Jumbo Flat Cake",
+              "widthInches": 8,
+              "heightInches": 3,
+              "price": 700
+            },
+            {
+              "id": "round-8x4",
+              "name": "8-inch Custom Round Cake (8x4)",
+              "dimensions": "8x4",
+              "widthInches": 8,
+              "heightInches": 4,
+              "price": 1000
+            },
+            {
+              "id": "round-8x5",
+              "name": "8-inch Custom Round Cake (8x5)",
+              "dimensions": "8x5",
+              "widthInches": 8,
+              "heightInches": 5,
+              "price": 1200
+            },
+            {
+              "id": "round-8x6",
+              "name": "8-inch Custom Round Cake (8x6)",
+              "dimensions": "8x6",
+              "widthInches": 8,
+              "heightInches": 6,
+              "price": 1500
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
