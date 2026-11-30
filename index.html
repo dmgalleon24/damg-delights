@@ -10,498 +10,112 @@
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
     crossorigin="anonymous"
   />
-  <style>
-    :root {
-      --bg-cream: #fff9f4;
-      --bg-blush: #fdece6;
-      --bg-card: #ffffff;
-      --text-cocoa: #3e2723;
-      --text-muted-warm: #795548;
-      --accent-terracotta: #c86d51;
-      --accent-terracotta-dark: #a95339;
-      --border-warm: #eeddd3;
-      --shadow-soft: 0 6px 20px rgba(62, 39, 35, 0.06);
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg-cream);
-      color: var(--text-cocoa);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      line-height: 1.5;
-      padding-bottom: 5.5rem;
-    }
-
-    @media (min-width: 992px) {
-      body {
-        padding-bottom: 2.5rem;
-      }
-    }
-
-    h1, h2, h3, .brand-serif {
-      font-family: Georgia, "Times New Roman", serif;
-      letter-spacing: -0.01em;
-    }
-
-    /* Hero */
-    .hero-banner {
-      background: linear-gradient(135deg, #fff3ea 0%, #fde7dc 100%);
-      border-bottom: 1px solid var(--border-warm);
-    }
-
-    .brand-badge {
-      background-color: #ffffff;
-      color: var(--accent-terracotta-dark);
-      border: 1px solid var(--border-warm);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.35rem 0.75rem;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    /* Section cards */
-    .warm-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-warm);
-      border-radius: 1rem;
-      box-shadow: var(--shadow-soft);
-    }
-
-    .step-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.75rem;
-      height: 1.75rem;
-      border-radius: 50%;
-      background-color: var(--bg-blush);
-      color: var(--accent-terracotta-dark);
-      font-weight: 700;
-      font-size: 0.85rem;
-      flex-shrink: 0;
-    }
-
-    /* Cake Size Option Cards */
-    .size-card {
-      border: 2px solid var(--border-warm);
-      border-radius: 0.9rem;
-      background-color: #fff;
-      padding: 1rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
-      height: 100%;
-      position: relative;
-    }
-
-    .size-card:hover {
-      border-color: #dfb8a6;
-    }
-
-    .size-card.selected {
-      border-color: var(--accent-terracotta);
-      background-color: #fff7f3;
-      box-shadow: 0 4px 14px rgba(200, 109, 81, 0.14);
-    }
-
-    .size-card .price-tag {
-      color: var(--accent-terracotta-dark);
-      font-weight: 700;
-      font-size: 1.1rem;
-    }
-
-    .size-check-dot {
-      width: 1.2rem;
-      height: 1.2rem;
-      border-radius: 50%;
-      border: 2px solid #cbb3a6;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .size-card.selected .size-check-dot {
-      border-color: var(--accent-terracotta);
-      background-color: var(--accent-terracotta);
-    }
-
-    .size-card.selected .size-check-dot::after {
-      content: "";
-      width: 0.42rem;
-      height: 0.42rem;
-      border-radius: 50%;
-      background-color: #fff;
-    }
-
-    /* Color Swatches */
-    .swatch-btn {
-      border: 2px solid var(--border-warm);
-      background-color: #fff;
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem 0.35rem 0.45rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.86rem;
-      color: var(--text-cocoa);
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .swatch-btn:hover {
-      border-color: #d7ab96;
-    }
-
-    .swatch-btn.selected {
-      border-color: var(--accent-terracotta);
-      background-color: #fff7f3;
-      font-weight: 600;
-    }
-
-    .swatch-dot {
-      width: 1.1rem;
-      height: 1.1rem;
-      border-radius: 50%;
-      border: 1px solid rgba(62, 39, 35, 0.18);
-      flex-shrink: 0;
-    }
-
-    /* Dedication preview plaque */
-    .cake-preview-box {
-      border-radius: 0.9rem;
-      border: 1px dashed #d6b6a5;
-      padding: 0.9rem 1rem;
-      text-align: center;
-      transition: background-color 0.2s ease;
-    }
-
-    .cake-preview-text {
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      word-break: break-word;
-      min-height: 1.6rem;
-    }
-
-    /* Preset dedication chips */
-    .chip-btn {
-      border: 1px solid var(--border-warm);
-      background-color: #fffaf7;
-      color: var(--text-muted-warm);
-      border-radius: 999px;
-      padding: 0.22rem 0.65rem;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    .chip-btn:hover {
-      background-color: var(--bg-blush);
-      color: var(--text-cocoa);
-    }
-
-    /* Form Controls */
-    .form-control, .form-select {
-      border-color: #e4cfc3;
-      border-radius: 0.65rem;
-      color: var(--text-cocoa);
-    }
-
-    .form-control:focus, .form-select:focus {
-      border-color: var(--accent-terracotta);
-      box-shadow: 0 0 0 0.2rem rgba(200, 109, 81, 0.18);
-    }
-
-    /* Primary Button */
-    .btn-terracotta {
-      background-color: var(--accent-terracotta);
-      border-color: var(--accent-terracotta);
-      color: #fff;
-      font-weight: 600;
-      border-radius: 0.75rem;
-      padding: 0.75rem 1.15rem;
-    }
-
-    .btn-terracotta:hover, .btn-terracotta:focus {
-      background-color: var(--accent-terracotta-dark);
-      border-color: var(--accent-terracotta-dark);
-      color: #fff;
-    }
-
-    /* Summary Card */
-    .summary-sticky {
-      position: sticky;
-      top: 1rem;
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem;
-      padding: 0.35rem 0;
-      font-size: 0.92rem;
-    }
-
-    .dp-box {
-      background-color: var(--bg-blush);
-      border-radius: 0.75rem;
-      padding: 0.8rem 0.95rem;
-    }
-
-    /* Mobile Bottom Sticky Bar */
-    .mobile-bottom-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 1030;
-      background-color: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border-warm);
-      box-shadow: 0 -4px 16px rgba(62, 39, 35, 0.08);
-      padding: 0.65rem 1rem;
-    }
-
-    .text-warm-muted {
-      color: var(--text-muted-warm);
-    }
-
-    .addon-option {
-      border: 1px solid var(--border-warm);
-      border-radius: 0.75rem;
-      padding: 0.65rem 0.85rem;
-      cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .addon-option.checked {
-      background-color: #fff7f3;
-      border-color: var(--accent-terracotta);
-    }
-
-    pre.messenger-preview {
-      background-color: #faf5f1;
-      border: 1px solid var(--border-warm);
-      border-radius: 0.65rem;
-      padding: 0.75rem;
-      font-size: 0.8rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-      color: var(--text-cocoa);
-      margin-bottom: 0;
-    }
-
-    .btn-fb {
-      background-color: #ffffff;
-      color: #1877f2;
-      border: 1px solid #cfe0fb;
-      font-weight: 600;
-      font-size: 0.85rem;
-      border-radius: 999px;
-      padding: 0.42rem 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      text-decoration: none;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-fb:hover, .btn-fb:focus {
-      background-color: #eef5ff;
-      border-color: #1877f2;
-      color: #0d65d9;
-    }
-
-    .menu-section-heading {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-cocoa);
-      margin-bottom: 0.65rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--border-warm);
-    }
-
-    .series-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-terracotta-dark);
-      margin-bottom: 0.45rem;
-    }
-
-    .size-card.compact {
-      padding: 0.75rem 0.85rem;
-    }
-
-    .size-note-badge {
-      display: inline-block;
-      background-color: var(--bg-blush);
-      color: var(--accent-terracotta-dark);
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 0.12rem 0.45rem;
-      border-radius: 999px;
-      margin-top: 0.25rem;
-    }
-
-    /* === 3D Isometric Cake Stage & Pointer Annotations === */
-    .isometric-stage {
-      background: radial-gradient(circle at 50% 48%, #fffdfb 0%, #f9ebe3 100%);
-      border: 1px solid var(--border-warm);
-      border-radius: 0.85rem;
-      min-height: 268px;
-      padding: 0.75rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Floating Annotation Pointer Badges */
-    .cake-badge {
-      position: absolute;
-      background-color: rgba(255, 255, 255, 0.96);
-      border: 1px solid #e4cfc3;
-      color: var(--text-cocoa);
-      font-size: 0.66rem;
-      font-weight: 700;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(62, 39, 35, 0.09);
-      z-index: 10;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(4px);
-    }
-
-    .cake-badge.active {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .cake-badge.active:hover {
-      border-color: var(--accent-terracotta);
-      background-color: #fffaf7;
-    }
-
-    .cake-badge-check {
-      color: var(--accent-terracotta-dark);
-      font-weight: 800;
-    }
-
-    /* Badge coordinates around the cake */
-    .badge-size    { top: 18%; left: 3%; }
-    .badge-topper  { top: 6%;  right: 3%; }
-    .badge-piping  { top: 27%; right: 3%; }
-    .badge-ruffles { top: 55%; left: 2.5%; }
-    .badge-icing   { top: 52%; right: 2.5%; }
-    .badge-garnish { bottom: 6%; right: 4%; }
-
-    @media (max-width: 420px) {
-      .isometric-stage {
-        min-height: 245px;
-      }
-      .cake-badge {
-        font-size: 0.58rem;
-        padding: 0.15rem 0.42rem;
-      }
-    }
-
-    /* Dashed Pointer Leader Lines */
-    .pointer-lines {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 8;
-    }
-
-    .pointer-line {
-      stroke: var(--text-muted-warm);
-      stroke-width: 1.1;
-      stroke-dasharray: 2.5 2.5;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .pointer-line.active {
-      opacity: 0.55;
-    }
-
-    .pointer-dot {
-      fill: var(--accent-terracotta);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-    }
-
-    .pointer-dot.active {
-      opacity: 0.85;
-    }
-
-    .glitter-text {
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 2px 4px rgba(62, 39, 35, 0.22);
-    }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Hero Header -->
-  <header class="hero-banner py-4 mb-4">
-    <div class="container">
-      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+  <aside class="dashboard-sidebar" aria-label="Primary navigation">
+    <div class="sidebar-brand">
+      <a class="sidebar-logo" href="#/dashboard" aria-label="DAM'G Delights home">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3.5C12 3.5 15.5 6.7 15.5 10C15.5 12 14 13.5 12 13.5C10 13.5 8.5 12 8.5 10C8.5 6.7 12 3.5 12 3.5Z" fill="#d8ecff"/>
+        <path d="M4.5 14.5C4.5 12.6 6 11 7.9 11H16.1C18 11 19.5 12.6 19.5 14.5V18.5C19.5 19.6 18.6 20.5 17.5 20.5H6.5C5.4 20.5 4.5 19.6 4.5 18.5V14.5Z" fill="#f7fbff"/>
+      </svg>
+      </a>
+      <span>DAM'G</span>
+    </div>
+    <button class="sidebar-search" type="button" data-open-search>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+      Search
+    </button>
+    <nav class="sidebar-nav" aria-label="Dashboard sections">
+      <div class="sidebar-group-label">Shop</div>
+      <a class="sidebar-icon" href="#/dashboard" data-route="dashboard">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="sidebar-icon" href="#/orders" data-route="orders">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1 13H6L5 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span>Orders</span><span class="nav-badge">3</span>
+      </a>
+      <a class="sidebar-icon" href="#/products" data-route="products">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4-8 4-8-4 8-4Z"/><path d="m4 7v10l8 4 8-4V7"/><path d="m12 11v10"/></svg>
+        <span>Products</span><span class="nav-badge">6</span>
+      </a>
+      <a class="sidebar-icon" href="#/analytics" data-route="analytics">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <span>Analytics</span>
+      </a>
+      <a class="sidebar-icon" href="#/customers" data-route="customers">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2.7-7 6-7s6 3 6 7"/><circle cx="18" cy="9" r="2"/><path d="M17 14c2.5.3 4 2.4 4 5"/></svg>
+        <span>Customers</span>
+      </a>
+      <div class="sidebar-group-label">Money</div>
+      <a class="sidebar-icon" href="#/finances" data-route="finances"><span style="width:21px;text-align:center">$</span><span>Finances</span></a>
+      <a class="sidebar-icon" href="#/invoices" data-route="invoices">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg>
+        <span>Invoices</span>
+      </a>
+      <a class="sidebar-icon" href="#/discounts" data-route="discounts">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8" cy="8" r="1"/></svg>
+        <span>Discounts</span>
+      </a>
+      <div class="sidebar-group-label">Talk</div>
+      <a class="sidebar-icon" href="#/chats" data-route="chats">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/></svg>
+        <span>Chats</span><span class="nav-badge">3</span>
+      </a>
+      <a class="sidebar-icon" href="#/email" data-route="email">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+        <span>Email</span><span class="nav-badge">2</span>
+      </a>
+      <a class="sidebar-icon" href="#/cake-builder" data-route="cake-builder">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+        <span>Cake Builder</span>
+      </a>
+      <a class="sidebar-icon" href="#/settings" data-route="settings">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6v-2.6h.4A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
+        <span>Settings</span>
+      </a>
+      <a class="sidebar-icon" href="#/help" data-route="help">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.7 1.8c-1.1.8-1.5 1.2-1.5 2.2M12 16.5v.1"/></svg>
+        <span>Help center</span>
+      </a>
+    </nav>
+    <div class="sidebar-account">
+      <div class="sidebar-avatar" id="sidebarAvatar">DG</div>
+      <div class="database-status" id="databaseStatus">Database not configured</div>
+      <button type="button" class="sidebar-auth-button" id="authButton">Connect / sign in</button>
+    </div>
+  </aside>
+
+  <div class="dashboard-main">
+    <header class="dashboard-topbar">
+      <div class="container-fluid d-flex align-items-center justify-content-between">
         <div>
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M4 13C4 11.3431 5.34315 10 7 10H17C18.6569 10 20 11.3431 20 13V19C20 20.1046 19.1046 21 18 21H6C4.89543 21 4 20.1046 4 19V13Z" fill="#FFF9F4" stroke="#C86D51" stroke-width="1.8"/>
-              <path d="M4 14C6 15.2 8 15.2 10 14C11.3 13.2 12.7 13.2 14 14C16 15.2 18 15.2 20 14" stroke="#C86D51" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M12 10V6" stroke="#A95339" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M12 3C12 3 13.6 4.4 13.6 5.4C13.6 6.28366 12.8837 7 12 7C11.1163 7 10.4 6.28366 10.4 5.4C10.4 4.4 12 3 12 3Z" fill="#F4A261"/>
-            </svg>
-            <span class="text-uppercase fw-semibold small" style="color: var(--accent-terracotta-dark); letter-spacing: 0.08em;">
-              Home-Based Bakery
-            </span>
-          </div>
-          <h1 class="h2 fw-bold mb-1">DAM'G Delights</h1>
-          <p class="mb-0 text-warm-muted">
-            Handcrafted bento cakes, cupcakes &amp; customized celebration cakes — baked fresh to order.
-          </p>
+          <h1 class="dashboard-greeting">Good morning, DAM'G Delights</h1>
+          <div class="dashboard-date">Cake Builder <span class="mx-1">•</span> <span id="dashboardDate">Today</span></div>
         </div>
-        <div class="d-flex flex-column align-items-md-end gap-2">
-          <div class="d-flex flex-wrap gap-2">
-            <span class="brand-badge">PHP Menu</span>
-            <span class="brand-badge">50% Downpayment</span>
-            <span class="brand-badge">Copy for Messenger</span>
-          </div>
-          <a
-            href="https://www.facebook.com/profile.php?id=61555746901723"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-fb"
-          >
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.84c0-2.52 1.49-3.91 3.78-3.91 1.1 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.44-4.92 8.44-9.94Z"/>
-            </svg>
-            <span>DAM'G Delights Facebook Page</span>
+        <div class="topbar-actions">
+          <a class="topbar-icon" href="#sizeOptionsGrid" aria-label="Search menu">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+          </a>
+          <button class="topbar-icon" type="button" aria-label="Notifications">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
+          </button>
+          <a class="topbar-icon primary" href="#/cake-builder" aria-label="Start a custom cake">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
           </a>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
+  <section id="dashboardView" class="app-view active">
+    <main class="container" id="dashboardContent"></main>
+  </section>
+  <section id="moduleView" class="app-view">
+    <main class="container" id="moduleContent"></main>
+  </section>
+  <section id="cakeBuilderView" class="app-view">
   <main class="container">
     <div class="row g-4">
       <!-- Left Column: Menu & Custom Builder -->
@@ -892,6 +506,9 @@
               </svg>
               <span>Copy Order Summary for Messenger</span>
             </button>
+            <button type="button" id="saveCakeOrderBtn" class="btn btn-outline-secondary w-100 mt-2">
+              Save Order to Database
+            </button>
 
             <p class="small text-warm-muted text-center mt-2 mb-0">
               Paste your copied summary directly into our
@@ -936,9 +553,11 @@
       </div>
     </div>
   </main>
+  </section>
+  </div>
 
   <!-- Mobile Sticky Summary Bar -->
-  <div class="mobile-bottom-bar d-lg-none">
+  <div class="mobile-bottom-bar d-lg-none" id="mobileBottomBar">
     <div class="container px-0 d-flex align-items-center justify-content-between gap-2">
       <div>
         <div class="small text-warm-muted" style="line-height: 1.1;">
@@ -959,1096 +578,54 @@
     </div>
   </div>
 
+  <dialog id="moduleDialog" class="module-dialog">
+    <form id="moduleForm">
+      <div class="module-dialog-header">
+        <h2 id="moduleDialogTitle" class="h5 mb-0">Create</h2>
+        <button type="button" class="module-dialog-close" data-close-module-dialog aria-label="Close">&times;</button>
+      </div>
+      <div class="module-dialog-body" id="moduleDialogBody"></div>
+      <div class="module-dialog-footer">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-close-module-dialog>Cancel</button>
+        <button type="submit" class="btn btn-sm btn-terracotta" id="moduleDialogSubmit">Create</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="authDialog" class="module-dialog">
+    <form id="authForm">
+      <div class="module-dialog-header">
+        <h2 id="authDialogTitle" class="h5 mb-0">Sign in</h2>
+        <button type="button" class="module-dialog-close" data-close-auth-dialog aria-label="Close">&times;</button>
+      </div>
+      <div class="module-dialog-body">
+        <p id="authSetupHint" class="small text-warm-muted"></p>
+        <div class="mb-3">
+          <label for="authEmail" class="form-label small">Email</label>
+          <input id="authEmail" class="form-control" type="email" autocomplete="email" required />
+        </div>
+        <div class="mb-3">
+          <label for="authPassword" class="form-label small">Password</label>
+          <input id="authPassword" class="form-control" type="password" autocomplete="current-password" minlength="6" required />
+        </div>
+        <div id="authMessage" class="small" role="status" aria-live="polite"></div>
+      </div>
+      <div class="module-dialog-footer">
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="authModeButton">Create account</button>
+        <button type="submit" class="btn btn-sm btn-terracotta" id="authSubmitButton">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
     crossorigin="anonymous"
   ></script>
 
-  <script>
-    (function () {
-      "use strict";
-
-      const BENTO_AND_COMBO_ITEMS = [
-        {
-          id: "bento-solo-4x2",
-          name: "Solo Bento Cake",
-          dimensions: "4x2",
-          details: "4x2 in",
-          summaryLabel: "Solo Bento Cake (4x2)",
-          price: 200
-        },
-        {
-          id: "bento-special-4x2",
-          name: "Special Bento Cake",
-          dimensions: "4x2",
-          details: "4x2 in • Transparent/Cake Box",
-          summaryLabel: "Special Bento Cake (4x2, Transparent/Cake Box)",
-          price: 250
-        },
-        {
-          id: "bento-combo-4x2",
-          name: "Bento Cake Combo",
-          dimensions: "4x2 + 8 cupcakes",
-          details: "4x2 cake + 8 cupcakes",
-          summaryLabel: "Bento Cake Combo (4x2 cake + 8 cupcakes)",
-          price: 400
-        },
-        {
-          id: "cupcakes-12pcs-3oz",
-          name: "Cupcakes",
-          dimensions: "12 pcs / 1 doz., 3oz size",
-          details: "12 pcs / 1 doz. • 3oz size",
-          summaryLabel: "Cupcakes (12 pcs / 1 doz., 3oz size)",
-          price: 300
-        }
-      ];
-
-      const ROUND_CAKE_SERIES = [
-        {
-          id: "series-4in",
-          title: "4-inch Series (Width × Height)",
-          items: [
-            { id: "round-4x3", dimensions: "4x3", note: "", summaryLabel: "4-inch Custom Round Cake (4x3)", price: 250 },
-            { id: "round-4x4", dimensions: "4x4", note: "", summaryLabel: "4-inch Custom Round Cake (4x4)", price: 300 },
-            { id: "round-4x5", dimensions: "4x5", note: "", summaryLabel: "4-inch Custom Round Cake (4x5)", price: 350 },
-            { id: "round-4x6", dimensions: "4x6", note: "", summaryLabel: "4-inch Custom Round Cake (4x6)", price: 400 }
-          ]
-        },
-        {
-          id: "series-6in",
-          title: "6-inch Series (Width × Height)",
-          items: [
-            { id: "round-6x3", dimensions: "6x3", note: "Regular Cake", summaryLabel: "6-inch Regular Cake (6x3)", price: 400 },
-            { id: "round-6x4", dimensions: "6x4", note: "", summaryLabel: "6-inch Custom Round Cake (6x4)", price: 600 },
-            { id: "round-6x5", dimensions: "6x5", note: "", summaryLabel: "6-inch Custom Round Cake (6x5)", price: 700 },
-            { id: "round-6x6", dimensions: "6x6", note: "", summaryLabel: "6-inch Custom Round Cake (6x6)", price: 800 }
-          ]
-        },
-        {
-          id: "series-8in",
-          title: "8-inch Series (Width × Height)",
-          items: [
-            { id: "round-8x3", dimensions: "8x3", note: "Jumbo Flat Cake", summaryLabel: "8-inch Jumbo Flat Cake (8x3)", price: 700 },
-            { id: "round-8x4", dimensions: "8x4", note: "", summaryLabel: "8-inch Custom Round Cake (8x4)", price: 1000 },
-            { id: "round-8x5", dimensions: "8x5", note: "", summaryLabel: "8-inch Custom Round Cake (8x5)", price: 1200 },
-            { id: "round-8x6", dimensions: "8x6", note: "", summaryLabel: "8-inch Custom Round Cake (8x6)", price: 1500 }
-          ]
-        }
-      ];
-
-      const CAKE_SIZES = [
-        ...BENTO_AND_COMBO_ITEMS,
-        ...ROUND_CAKE_SERIES.flatMap((series) => series.items)
-      ];
-
-      const FLAVORS = [
-        { id: "vanilla", name: "Vanilla Bean Sponge", add: 0 },
-        { id: "choco", name: "Moist Chocolate Fudge", add: 0 },
-        { id: "mocha", name: "Classic Espresso Mocha", add: 50 },
-        { id: "red-velvet", name: "Red Velvet", add: 80 },
-        { id: "strawberry", name: "Strawberry Shortcake", add: 100 }
-      ];
-
-      const FILLINGS = [
-        { id: "buttercream", name: "Whipped Vanilla Buttercream", add: 0 },
-        { id: "ganache", name: "Dark Chocolate Ganache", add: 60 },
-        { id: "caramel", name: "Salted Caramel", add: 70 },
-        { id: "cream-cheese", name: "Cream Cheese Frosting", add: 80 },
-        { id: "berry", name: "Fresh Berry Compote", add: 100 }
-      ];
-
-      const ADDONS = [
-        { id: "piping", name: "Vintage Lambeth / Ruffle Piping", add: 120 },
-        { id: "topper", name: "Custom Acrylic / Name Topper", add: 100 },
-        { id: "berries", name: "Fresh Berries / Edible Flowers Garnish", add: 150 }
-      ];
-
-      const ICING_COLORS = [
-        { id: "ivory", name: "Warm Ivory", hex: "#FAF3E8", textColor: "#3E2723" },
-        { id: "blush", name: "Blush Pink", hex: "#F7D9D9", textColor: "#4A2525" },
-        { id: "sage", name: "Sage Green", hex: "#D6E2D0", textColor: "#2C3B28" },
-        { id: "sky", name: "Pastel Sky", hex: "#D4E6F1", textColor: "#223A4A" },
-        { id: "lavender", name: "Lavender Mist", hex: "#E5DCF0", textColor: "#382B4A" },
-        { id: "cocoa", name: "Cocoa Cream", hex: "#DFC8B6", textColor: "#3E2723" },
-        { id: "custom", name: "Custom Theme", hex: "linear-gradient(135deg, #F7D9D9, #FAF3E8, #D4E6F1)", textColor: "#3E2723" }
-      ];
-
-      const state = {
-        sizeId: CAKE_SIZES[0].id,
-        flavorId: FLAVORS[0].id,
-        fillingId: FILLINGS[0].id,
-        addonIds: new Set(),
-        colorId: ICING_COLORS[0].id,
-        customColorNote: "",
-        dedication: "",
-        pickupDate: "",
-        pickupTime: "",
-        customerName: "",
-        customerContact: "",
-        notes: ""
-      };
-
-      const el = {
-        form: document.getElementById("cakeOrderForm"),
-        sizeOptionsGrid: document.getElementById("sizeOptionsGrid"),
-        flavorSelect: document.getElementById("flavorSelect"),
-        fillingSelect: document.getElementById("fillingSelect"),
-        addonsContainer: document.getElementById("addonsContainer"),
-        colorSwatches: document.getElementById("colorSwatches"),
-        customColorInput: document.getElementById("customColorInput"),
-        dedicationInput: document.getElementById("dedicationInput"),
-        dedicationCount: document.getElementById("dedicationCount"),
-        cakePreviewBox: document.getElementById("cakePreviewBox"),
-        cakePreviewText: document.getElementById("cakePreviewText"),
-        pickupDate: document.getElementById("pickupDate"),
-        pickupTime: document.getElementById("pickupTime"),
-        customerName: document.getElementById("customerName"),
-        customerContact: document.getElementById("customerContact"),
-        orderNotes: document.getElementById("orderNotes"),
-        summaryItems: document.getElementById("summaryItems"),
-        summaryDetails: document.getElementById("summaryDetails"),
-        totalPriceDisplay: document.getElementById("totalPriceDisplay"),
-        downpaymentDisplay: document.getElementById("downpaymentDisplay"),
-        balanceDisplay: document.getElementById("balanceDisplay"),
-        mobileTotalDisplay: document.getElementById("mobileTotalDisplay"),
-        mobileDpDisplay: document.getElementById("mobileDpDisplay"),
-        copyMessengerBtn: document.getElementById("copyMessengerBtn"),
-        mobileCopyBtn: document.getElementById("mobileCopyBtn"),
-        copyAlertContainer: document.getElementById("copyAlertContainer"),
-        messengerPreviewPre: document.getElementById("messengerPreviewPre"),
-        resetOrderBtn: document.getElementById("resetOrderBtn")
-      };
-
-      function formatPHP(amount) {
-        return "₱" + Number(amount).toLocaleString("en-PH", {
-          minimumFractionDigits: amount % 1 === 0 ? 0 : 2,
-          maximumFractionDigits: 2
-        });
-      }
-
-      function getLocalISODate(offsetDays) {
-        const d = new Date();
-        d.setDate(d.getDate() + offsetDays);
-        const yyyy = d.getFullYear();
-        const mm = String(d.getMonth() + 1).padStart(2, "0");
-        const dd = String(d.getDate()).padStart(2, "0");
-        return `${yyyy}-${mm}-${dd}`;
-      }
-
-      function renderSizes() {
-        const bentoHtml = `
-          <div class="mb-4">
-            <h3 class="menu-section-heading">A. Bento Cakes, Combos &amp; Cupcakes</h3>
-            <div class="row g-2 g-md-3">
-              ${BENTO_AND_COMBO_ITEMS.map((item) => {
-                const isSelected = state.sizeId === item.id;
-                return `
-                  <div class="col-12 col-sm-6">
-                    <div
-                      class="size-card ${isSelected ? "selected" : ""}"
-                      role="radio"
-                      aria-checked="${isSelected}"
-                      tabindex="0"
-                      data-size-id="${item.id}"
-                    >
-                      <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
-                        <div class="d-flex align-items-center gap-2">
-                          <span class="size-check-dot"></span>
-                          <span class="fw-bold">${escapeHtml(item.name)}</span>
-                        </div>
-                        <span class="price-tag text-nowrap">${formatPHP(item.price)}</span>
-                      </div>
-                      <div class="small text-warm-muted ps-4">${escapeHtml(item.details)}</div>
-                    </div>
-                  </div>
-                `;
-              }).join("")}
-            </div>
-          </div>
-        `;
-
-        const roundHtml = `
-          <div>
-            <h3 class="menu-section-heading">B. Custom Round Cakes (Width × Height)</h3>
-            ${ROUND_CAKE_SERIES.map((series, idx) => `
-              <div class="${idx < ROUND_CAKE_SERIES.length - 1 ? "mb-3" : "mb-0"}">
-                <div class="series-label">${escapeHtml(series.title)}</div>
-                <div class="row g-2">
-                  ${series.items.map((item) => {
-                    const isSelected = state.sizeId === item.id;
-                    return `
-                      <div class="col-6 col-sm-3">
-                        <div
-                          class="size-card compact ${isSelected ? "selected" : ""}"
-                          role="radio"
-                          aria-checked="${isSelected}"
-                          tabindex="0"
-                          data-size-id="${item.id}"
-                        >
-                          <div class="d-flex justify-content-between align-items-center gap-1 mb-1">
-                            <span class="d-flex align-items-center gap-1">
-                              <span class="size-check-dot"></span>
-                              <span class="fw-bold">${escapeHtml(item.dimensions)}</span>
-                            </span>
-                          </div>
-                          <div class="price-tag">${formatPHP(item.price)}</div>
-                          ${item.note ? `<div><span class="size-note-badge">${escapeHtml(item.note)}</span></div>` : ""}
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-
-        el.sizeOptionsGrid.innerHTML = bentoHtml + roundHtml;
-      }
-
-      function renderSelects() {
-        el.flavorSelect.innerHTML = FLAVORS.map((f) => {
-          const suffix = f.add > 0 ? ` (+${formatPHP(f.add)})` : " (Included)";
-          return `<option value="${f.id}">${f.name}${suffix}</option>`;
-        }).join("");
-        el.flavorSelect.value = state.flavorId;
-
-        el.fillingSelect.innerHTML = FILLINGS.map((f) => {
-          const suffix = f.add > 0 ? ` (+${formatPHP(f.add)})` : " (Included)";
-          return `<option value="${f.id}">${f.name}${suffix}</option>`;
-        }).join("");
-        el.fillingSelect.value = state.fillingId;
-      }
-
-      function renderAddons() {
-        el.addonsContainer.innerHTML = ADDONS.map((addon) => {
-          const checked = state.addonIds.has(addon.id);
-          return `
-            <label class="addon-option d-flex justify-content-between align-items-center gap-2 ${checked ? "checked" : ""}">
-              <span class="d-flex align-items-center gap-2">
-                <input
-                  type="checkbox"
-                  class="form-check-input m-0 addon-checkbox"
-                  value="${addon.id}"
-                  ${checked ? "checked" : ""}
-                />
-                <span class="small fw-medium">${addon.name}</span>
-              </span>
-              <span class="small fw-semibold" style="color: var(--accent-terracotta-dark);">+${formatPHP(addon.add)}</span>
-            </label>
-          `;
-        }).join("");
-      }
-
-      function renderColors() {
-        el.colorSwatches.innerHTML = ICING_COLORS.map((c) => {
-          const isSelected = state.colorId === c.id;
-          return `
-            <button
-              type="button"
-              class="swatch-btn ${isSelected ? "selected" : ""}"
-              role="radio"
-              aria-checked="${isSelected}"
-              data-color-id="${c.id}"
-            >
-              <span class="swatch-dot" style="background: ${c.hex};"></span>
-              <span>${c.name}</span>
-            </button>
-          `;
-        }).join("");
-      }
-
-      function adjustColorBrightness(hex, percent) {
-        if (!hex || hex.startsWith("linear-gradient")) return "#FAF3E8";
-        let num = parseInt(hex.replace("#", ""), 16);
-        if (isNaN(num)) return "#FAF3E8";
-        let r = (num >> 16) + percent;
-        let g = ((num >> 8) & 0x00ff) + percent;
-        let b = (num & 0x0000ff) + percent;
-        r = Math.min(255, Math.max(0, r));
-        g = Math.min(255, Math.max(0, g));
-        b = Math.min(255, Math.max(0, b));
-        return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-      }
-
-      function wrapDedicationLines(text, maxLineLen) {
-        if (!text) return [];
-        const words = text.split(/\s+/);
-        const lines = [];
-        let current = "";
-        words.forEach((w) => {
-          if (!current) {
-            current = w;
-          } else if ((current + " " + w).length <= maxLineLen) {
-            current += " " + w;
-          } else {
-            lines.push(current);
-            current = w;
-          }
-        });
-        if (current) lines.push(current);
-        return lines.slice(0, 3);
-      }
-
-      function togglePointerFeature(idKey, active) {
-        const badge = document.getElementById("badge" + idKey.charAt(0).toUpperCase() + idKey.slice(1));
-        const line = document.getElementById("line-" + idKey);
-        const dot = document.getElementById("dot-" + idKey);
-
-        [badge, line, dot].forEach((node) => {
-          if (!node) return;
-          if (active) node.classList.add("active");
-          else node.classList.remove("active");
-        });
-      }
-
-      function renderDynamic3DCakeGeometry(sizeId, dedicationText, textColor) {
-        const geomContainer = document.getElementById("cake3DGeom");
-        const pipingContainer = document.getElementById("gaddonPiping3D");
-        const berriesContainer = document.getElementById("gaddonBerries3D");
-        const dedicationContainer = document.getElementById("dedicationGroup3D");
-        const topperStick = document.getElementById("topperStick3D");
-        if (!geomContainer) return;
-
-        const cx = 180;
-        const yBottom = 188;
-
-        // 1. 12-pc Cupcakes Layout
-        if (sizeId === "cupcakes-12pcs-3oz") {
-          geomContainer.innerHTML = `
-            <g transform="translate(180, 152)">
-              <rect x="-86" y="-18" width="172" height="44" rx="10" fill="#fffdf9" stroke="#d5c0b0" stroke-width="1.3" filter="url(#softContact)" />
-              ${Array.from({ length: 8 }, (_, idx) => {
-                const col = idx % 4;
-                const row = Math.floor(idx / 4);
-                const xPos = -57 + col * 38;
-                const yPos = row === 0 ? -16 : 6;
-                return `
-                  <g transform="translate(${xPos}, ${yPos})">
-                    <path d="M -12 2 L -9 16 C -4 19 4 19 9 16 L 12 2 Z" fill="#d9b99b" stroke="#b08d6c" stroke-width="1" />
-                    <ellipse cx="0" cy="0" rx="14" ry="8.5" fill="url(#frosting3DGrad)" stroke="#bba492" stroke-width="1" />
-                    <path d="M -8 -2 Q 0 -10 8 -2" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
-                  </g>
-                `;
-              }).join("")}
-            </g>
-          `;
-
-          if (pipingContainer) {
-            pipingContainer.innerHTML = `
-              <rect x="98" y="138" width="164" height="36" rx="8" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.9" />
-            `;
-          }
-          if (berriesContainer) {
-            berriesContainer.innerHTML = `
-              <g transform="translate(123, 132)">
-                <circle cx="0" cy="0" r="4" fill="#e74c3c" />
-                <circle cx="38" cy="0" r="3.5" fill="#2980b9" />
-                <circle cx="76" cy="0" r="4" fill="#e74c3c" />
-                <circle cx="114" cy="0" r="3.5" fill="#2980b9" />
-              </g>
-            `;
-          }
-          if (topperStick) topperStick.setAttribute("y1", "134");
-          if (dedicationContainer) {
-            dedicationContainer.innerHTML = dedicationText
-              ? `<rect x="115" y="178" width="130" height="18" rx="9" fill="#ffffff" stroke="#d8c3b2" stroke-width="1" />
-                 <text x="180" y="190" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="9.5" fill="${textColor}" text-anchor="middle">${escapeHtml(dedicationText.slice(0, 28))}</text>`
-              : "";
-          }
-          return;
-        }
-
-        // 2. Bento Cake Combo (4x2 + 8 Cupcakes)
-        if (sizeId === "bento-combo-4x2") {
-          const bCx = 136;
-          const bRx = 46;
-          const bRy = 13;
-          const bTop = 122;
-          const bBot = 172;
-
-          geomContainer.innerHTML = `
-            <g>
-              <path d="M ${bCx - bRx} ${bTop} L ${bCx - bRx} ${bBot} C ${bCx - bRx} ${bBot + bRy} ${bCx + bRx} ${bBot + bRy} ${bCx + bRx} ${bBot} L ${bCx + bRx} ${bTop} Z" fill="url(#frosting3DGrad)" stroke="#b39c8a" stroke-width="1.1" />
-              <ellipse cx="${bCx}" cy="${bTop}" rx="${bRx}" ry="${bRy}" fill="url(#topCap3DGrad)" stroke="#bba492" stroke-width="1.1" />
-              <ellipse cx="${bCx}" cy="${bTop - 0.5}" rx="${bRx - 3}" ry="${bRy - 2}" fill="#ffffff" opacity="0.3" />
-            </g>
-            ${[
-              [212, 134], [242, 138],
-              [208, 162], [238, 166]
-            ].map(([ux, uy]) => `
-              <g transform="translate(${ux}, ${uy})">
-                <path d="M -11 2 L -8 15 C -3 18 3 18 8 15 L 11 2 Z" fill="#d9b99b" stroke="#b08d6c" stroke-width="1" />
-                <ellipse cx="0" cy="0" rx="13" ry="8" fill="url(#frosting3DGrad)" stroke="#bba492" stroke-width="1" />
-              </g>
-            `).join("")}
-          `;
-
-          if (pipingContainer) {
-            pipingContainer.innerHTML = `
-              <ellipse cx="${bCx}" cy="${bTop + 1}" rx="${bRx - 1}" ry="${bRy - 1}" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="3 3" />
-              <path d="M ${bCx - bRx} ${bBot} C ${bCx - 22} ${bBot + 15}, ${bCx + 22} ${bBot + 15}, ${bCx + bRx} ${bBot}" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-dasharray="3 3" />
-            `;
-          }
-          if (berriesContainer) {
-            berriesContainer.innerHTML = `
-              <g transform="translate(${bCx - 26}, ${bTop - 4})">
-                <path d="M 0 -2 C -5 -2 -6 -9 0 -13 C 6 -9 5 -2 0 -2 Z" fill="#e74c3c" />
-                <circle cx="9" cy="-2" r="4" fill="#2980b9" />
-              </g>
-            `;
-          }
-          if (topperStick) topperStick.setAttribute("y1", String(bTop));
-          if (dedicationContainer) {
-            const lines = wrapDedicationLines(dedicationText, 16);
-            dedicationContainer.innerHTML = lines.map((line, i) => `
-              <text x="${bCx}" y="${bTop + 22 + i * 11}" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="9" fill="${textColor}" text-anchor="middle">${escapeHtml(line)}</text>
-            `).join("");
-          }
-          return;
-        }
-
-        // 3. Bento Solo / Special & Custom Round Series (4", 6", 8")
-        let rx = 64;
-        let ry = 17;
-        let bodyHeight = 62;
-
-        if (sizeId.startsWith("bento-")) {
-          rx = 60;
-          ry = 15.5;
-          bodyHeight = 48;
-        } else if (sizeId.startsWith("round-4x")) {
-          const h = parseInt(sizeId.replace("round-4x", ""), 10) || 3;
-          rx = 60;
-          ry = 16;
-          bodyHeight = 42 + h * 8;
-        } else if (sizeId.startsWith("round-6x")) {
-          const h = parseInt(sizeId.replace("round-6x", ""), 10) || 3;
-          rx = 72;
-          ry = 19;
-          bodyHeight = 46 + h * 9;
-        } else if (sizeId.startsWith("round-8x")) {
-          const h = parseInt(sizeId.replace("round-8x", ""), 10) || 3;
-          rx = 84;
-          ry = 22;
-          bodyHeight = 50 + h * 10;
-        }
-
-        const yTop = yBottom - bodyHeight;
-
-        geomContainer.innerHTML = `
-          <!-- Contact Shadow -->
-          <ellipse cx="${cx}" cy="${yBottom + 3}" rx="${rx + 2}" ry="${ry + 1}" fill="#3e2723" opacity="0.14" />
-          <!-- 3D Cylinder Body -->
-          <path d="M ${cx - rx} ${yTop} L ${cx - rx} ${yBottom} C ${cx - rx} ${yBottom + ry * 1.25} ${cx + rx} ${yBottom + ry * 1.25} ${cx + rx} ${yBottom} L ${cx + rx} ${yTop} Z" fill="url(#frosting3DGrad)" stroke="#b39c8a" stroke-width="1.15" />
-          <!-- Subtle Inner Layer Line -->
-          <path d="M ${cx - rx + 1} ${yTop + bodyHeight * 0.52} C ${cx - rx * 0.45} ${yTop + bodyHeight * 0.52 + ry * 0.85}, ${cx + rx * 0.45} ${yTop + bodyHeight * 0.52 + ry * 0.85}, ${cx + rx - 1} ${yTop + bodyHeight * 0.52}" fill="none" stroke="#ffffff" stroke-width="1" stroke-dasharray="3 4" opacity="0.35" />
-          <!-- Top Surface Cap -->
-          <ellipse cx="${cx}" cy="${yTop}" rx="${rx}" ry="${ry}" fill="url(#topCap3DGrad)" stroke="#bba492" stroke-width="1.15" />
-          <!-- Inner Rim Highlight -->
-          <ellipse cx="${cx}" cy="${yTop - 0.5}" rx="${rx - 3}" ry="${ry - 2}" fill="#ffffff" opacity="0.34" />
-        `;
-
-        // Update topper pick insertion depth
-        if (topperStick) {
-          topperStick.setAttribute("y1", String(yTop + 2));
-        }
-
-        // Dynamic Vintage Lambeth & Ruffle Piping aligned to rx / ry / yTop / yBottom
-        if (pipingContainer) {
-          const swagY = yTop + Math.min(20, bodyHeight * 0.3);
-          const xL = cx - rx;
-          const xR = cx + rx;
-          const seg = (rx * 2) / 5;
-          let topSwags = `M ${xL} ${yTop + 5}`;
-          for (let i = 0; i < 5; i++) {
-            const sx1 = xL + i * seg;
-            const sx2 = sx1 + seg;
-            const midX = (sx1 + sx2) / 2;
-            const curveDip = swagY + Math.sin(((i + 0.5) / 5) * Math.PI) * 10;
-            topSwags += ` Q ${midX.toFixed(1)} ${curveDip.toFixed(1)}, ${sx2.toFixed(1)} ${(yTop + 5 + Math.sin(((i + 1) / 5) * Math.PI) * (ry * 0.85)).toFixed(1)}`;
-          }
-
-          pipingContainer.innerHTML = `
-            <!-- Top Rim Shell Piping -->
-            <ellipse cx="${cx}" cy="${yTop + 1}" rx="${rx - 1}" ry="${ry - 1}" fill="none" stroke="#ffffff" stroke-width="4" stroke-dasharray="3.5 3.5" stroke-linecap="round" />
-            <ellipse cx="${cx}" cy="${yTop + 1}" rx="${rx - 1}" ry="${ry - 1}" fill="none" stroke="rgba(62,39,35,0.12)" stroke-width="4.5" stroke-dasharray="1 6" />
-            <!-- Draped Lambeth Swags -->
-            <path d="${topSwags}" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.95" />
-            <!-- Bottom Base Ruffle Piping -->
-            <path d="M ${xL} ${yBottom} C ${cx - rx * 0.5} ${yBottom + ry * 1.28}, ${cx + rx * 0.5} ${yBottom + ry * 1.28}, ${xR} ${yBottom}" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-dasharray="4 3.5" stroke-linecap="round" />
-          `;
-        }
-
-        // Dynamic Fresh Berries & Edible Flowers Garnish aligned to top-left rim & bottom-right base
-        if (berriesContainer) {
-          const bx = cx - rx * 0.58;
-          const by = yTop - ry * 0.15;
-          const rxBase = cx + rx * 0.56;
-          const ryBase = yBottom + ry * 0.65;
-
-          berriesContainer.innerHTML = `
-            <!-- Top-Left Rim Berry & Blossom Cluster -->
-            <g transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
-              <!-- Mint Leaves -->
-              <ellipse cx="-10" cy="2" rx="7" ry="3.5" transform="rotate(-25 -10 2)" fill="#4f8a4b" />
-              <ellipse cx="14" cy="-5" rx="6.5" ry="3.2" transform="rotate(20 14 -5)" fill="#5fa05a" />
-              <!-- Plump Strawberry 1 -->
-              <path d="M -3 3 C -10 3 -12 -6 -3 -12 C 6 -6 4 3 -3 3 Z" fill="#d93829" />
-              <path d="M -3 -12 L -7 -16 L -3 -14 L 1 -16 Z" fill="#2e7d32" />
-              <circle cx="-5" cy="-5" r="0.7" fill="#ffeaa7" />
-              <circle cx="-1" cy="-3" r="0.7" fill="#ffeaa7" />
-              <!-- Plump Strawberry 2 -->
-              <path d="M 9 0 C 3 0 2 -8 9 -13 C 16 -8 15 0 9 0 Z" fill="#e74c3c" />
-              <path d="M 9 -13 L 6 -16 L 9 -14.5 L 12 -16 Z" fill="#2e7d32" />
-              <!-- Glossy Blueberries -->
-              <circle cx="-11" cy="6" r="4.3" fill="#28527a" />
-              <circle cx="-12.2" cy="4.8" r="1.2" fill="#8ac4d0" />
-              <circle cx="17" cy="2" r="4" fill="#28527a" />
-              <circle cx="16" cy="1" r="1.1" fill="#8ac4d0" />
-              <!-- Edible Blossoms -->
-              <g transform="translate(2, 5)">
-                <circle cx="0" cy="0" r="4.8" fill="#ffffff" />
-                <circle cx="0" cy="0" r="1.8" fill="#f6bd60" />
-              </g>
-              <g transform="translate(12, 6)">
-                <circle cx="0" cy="0" r="4.2" fill="#fde2e4" />
-                <circle cx="0" cy="0" r="1.6" fill="#f6bd60" />
-              </g>
-            </g>
-
-            <!-- Bottom-Right Base Berry & Blossom Accent -->
-            <g transform="translate(${rxBase.toFixed(1)}, ${ryBase.toFixed(1)})">
-              <ellipse cx="10" cy="2" rx="6.5" ry="3.2" transform="rotate(20 10 2)" fill="#4f8a4b" />
-              <path d="M 2 2 C -4 2 -6 -6 2 -11 C 10 -6 8 2 2 2 Z" fill="#d93829" />
-              <path d="M 2 -11 L -1 -14 L 2 -12.5 L 5 -14 Z" fill="#2e7d32" />
-              <circle cx="-7" cy="3" r="4.2" fill="#28527a" />
-              <circle cx="-8" cy="2" r="1.1" fill="#8ac4d0" />
-              <circle cx="10" cy="3" r="4.2" fill="#ffffff" />
-              <circle cx="10" cy="3" r="1.6" fill="#f6bd60" />
-            </g>
-          `;
-        }
-
-        // Dynamic Dedication Calligraphy placed cleanly on upper front face below piping
-        if (dedicationContainer) {
-          const lines = wrapDedicationLines(dedicationText, rx >= 72 ? 22 : 18);
-          const startY = yTop + ry + (bodyHeight > 65 ? 16 : 12);
-          const fontSize = rx >= 72 ? 11.2 : 10;
-          dedicationContainer.innerHTML = lines.map((line, i) => `
-            <text
-              x="${cx}"
-              y="${(startY + i * (fontSize + 2.5)).toFixed(1)}"
-              font-family="Georgia, serif"
-              font-style="italic"
-              font-weight="bold"
-              font-size="${fontSize}"
-              fill="${textColor}"
-              text-anchor="middle"
-              style="text-shadow: 0 1px 0 rgba(255,255,255,0.6);"
-            >${escapeHtml(line)}</text>
-          `).join("");
-        }
-      }
-
-      function updateCakePreview() {
-        const sizeObj = CAKE_SIZES.find((s) => s.id === state.sizeId) || CAKE_SIZES[0];
-        const colorObj = ICING_COLORS.find((c) => c.id === state.colorId) || ICING_COLORS[0];
-
-        // 1. Dedication counter & Step 3 inline plaque box
-        el.dedicationCount.textContent = `${state.dedication.length} / 50`;
-
-        if (el.cakePreviewBox && el.cakePreviewText) {
-          el.cakePreviewBox.style.background = colorObj.hex;
-          el.cakePreviewText.style.color = colorObj.textColor;
-          el.cakePreviewText.innerHTML = state.dedication.trim()
-            ? escapeHtml(state.dedication.trim())
-            : '<span class="opacity-75">Your dedication appears here</span>';
-        }
-
-        // 2. Inject Frosting Theme Colors into 3D SVG
-        const svgStage = document.getElementById("liveCakeSvg3D");
-        const mainCol = colorObj.hex.startsWith("linear-gradient") ? "#F7D9D9" : colorObj.hex;
-        const textColor = colorObj.textColor || "#3E2723";
-
-        if (svgStage) {
-          svgStage.style.setProperty("--3d-color", mainCol);
-          svgStage.style.setProperty("--3d-color-light", adjustColorBrightness(mainCol, 22));
-          svgStage.style.setProperty("--3d-color-dark", adjustColorBrightness(mainCol, -18));
-          svgStage.style.setProperty("--3d-color-shadow", adjustColorBrightness(mainCol, -34));
-        }
-
-        // 3. Topper Plaque Text
-        const dedicationText = state.dedication.trim();
-        const topperTagNameText = document.getElementById("svgTopperNameText3D");
-        if (topperTagNameText) {
-          const firstWord = dedicationText ? dedicationText.split(/[\s,!]+/).filter(Boolean).pop() : "Celebrate";
-          const label = firstWord || "Celebrate";
-          topperTagNameText.textContent = label.length > 11 ? label.slice(0, 10) + "…" : label;
-        }
-
-        // 4. Bento Parchment Liner & Floating Badge Labels
-        const isBento = sizeObj.id.startsWith("bento-") && sizeObj.id !== "bento-combo-4x2";
-        const bWrapper = document.getElementById("bentoWrapper3D");
-        if (bWrapper) bWrapper.style.display = isBento ? "block" : "none";
-
-        const sizeLabelEl = document.getElementById("labelBadgeSize");
-        if (sizeLabelEl) {
-          sizeLabelEl.textContent = sizeObj.dimensions
-            ? `${sizeObj.dimensions} ${sizeObj.id.startsWith("round-") ? "Custom Size" : ""}`.trim()
-            : sizeObj.name;
-        }
-
-        const colorLabelEl = document.getElementById("labelBadgeIcing");
-        if (colorLabelEl) {
-          colorLabelEl.textContent = `${colorObj.name} Icing`;
-        }
-
-        // 5. Render 3D Cake Geometry & Aligned Add-on Layers
-        renderDynamic3DCakeGeometry(sizeObj.id, dedicationText, textColor);
-
-        const addonPiping = document.getElementById("gaddonPiping3D");
-        const addonBerries = document.getElementById("gaddonBerries3D");
-        const addonTopper = document.getElementById("gaddonTopper3D");
-
-        const hasPiping = state.addonIds.has("piping");
-        const hasBerries = state.addonIds.has("berries");
-        const hasTopper = state.addonIds.has("topper");
-
-        if (addonPiping) addonPiping.style.display = hasPiping ? "block" : "none";
-        if (addonBerries) addonBerries.style.display = hasBerries ? "block" : "none";
-        if (addonTopper) addonTopper.style.display = hasTopper ? "block" : "none";
-
-        // 6. Toggle Floating Pointer Badges & Leader Lines
-        togglePointerFeature("size", true);
-        togglePointerFeature("icing", true);
-        togglePointerFeature("topper", hasTopper);
-        togglePointerFeature("piping", hasPiping);
-        togglePointerFeature("ruffles", hasPiping);
-        togglePointerFeature("garnish", hasBerries);
-
-        // 7. Update Header Badge & Bottom Green Check Pills
-        const previewSizeBadge = document.getElementById("previewSizeBadge");
-        const pillSizeName = document.getElementById("pillSizeName");
-        const pillColorName = document.getElementById("pillColorName");
-        const pillAddonIndicator = document.getElementById("pillAddonIndicator");
-        const pillAddonText = document.getElementById("pillAddonText");
-
-        if (previewSizeBadge) previewSizeBadge.textContent = sizeObj.summaryLabel || sizeObj.name;
-        if (pillSizeName) pillSizeName.textContent = sizeObj.summaryLabel || sizeObj.name;
-        if (pillColorName) pillColorName.textContent = colorObj.name;
-
-        if (pillAddonIndicator) {
-          if (state.addonIds.size > 0) {
-            pillAddonIndicator.style.removeProperty("display");
-            pillAddonIndicator.style.display = "flex";
-            const addonNames = ADDONS
-              .filter((a) => state.addonIds.has(a.id))
-              .map((a) => a.name.split(" / ")[0])
-              .join(", ");
-            if (pillAddonText) pillAddonText.textContent = addonNames;
-          } else {
-            pillAddonIndicator.style.display = "none";
-          }
-        }
-      }
-
-      function getOrderBreakdown() {
-        const size = CAKE_SIZES.find((s) => s.id === state.sizeId) || CAKE_SIZES[0];
-        const flavor = FLAVORS.find((f) => f.id === state.flavorId) || FLAVORS[0];
-        const filling = FILLINGS.find((f) => f.id === state.fillingId) || FILLINGS[0];
-        const addons = ADDONS.filter((a) => state.addonIds.has(a.id));
-        const color = ICING_COLORS.find((c) => c.id === state.colorId) || ICING_COLORS[0];
-
-        const addonsTotal = addons.reduce((sum, a) => sum + a.add, 0);
-        const total = size.price + flavor.add + filling.add + addonsTotal;
-        const downpayment = total * 0.5;
-        const balance = total - downpayment;
-
-        return { size, flavor, filling, addons, color, total, downpayment, balance };
-      }
-
-      function formatDisplayDate(dateStr) {
-        if (!dateStr) return "Not selected";
-        const parts = dateStr.split("-");
-        if (parts.length !== 3) return dateStr;
-        const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-        return d.toLocaleDateString("en-PH", {
-          weekday: "short",
-          month: "short",
-          day: "numeric",
-          year: "numeric"
-        });
-      }
-
-      function buildMessengerText(breakdown) {
-        const colorText = state.customColorNote.trim()
-          ? `${breakdown.color.name} (${state.customColorNote.trim()})`
-          : breakdown.color.name;
-
-        const addonsText = breakdown.addons.length
-          ? breakdown.addons.map((a) => `${a.name} (+${formatPHP(a.add)})`).join(", ")
-          : "None";
-
-        const dedicationText = state.dedication.trim()
-          ? `"${state.dedication.trim()}"`
-          : "None / Plain";
-
-        const lines = [
-          "🎂 DAM'G DELIGHTS — CUSTOM CAKE ORDER",
-          "--------------------------------",
-          `• Item / Size: ${breakdown.size.summaryLabel} (${formatPHP(breakdown.size.price)})`,
-          `• Flavor: ${breakdown.flavor.name}${breakdown.flavor.add ? ` (+${formatPHP(breakdown.flavor.add)})` : ""}`,
-          `• Filling: ${breakdown.filling.name}${breakdown.filling.add ? ` (+${formatPHP(breakdown.filling.add)})` : ""}`,
-          `• Icing / Theme: ${colorText}`,
-          `• Add-ons: ${addonsText}`,
-          `• Dedication Text: ${dedicationText}`,
-          "--------------------------------",
-          `• Pickup Date: ${formatDisplayDate(state.pickupDate)}`,
-          `• Time Slot: ${state.pickupTime || "Not selected"}`,
-          `• Customer Name: ${state.customerName.trim() || "Not provided"}`,
-          `• Contact: ${state.customerContact.trim() || "Not provided"}`
-        ];
-
-        if (state.notes.trim()) {
-          lines.push(`• Notes / Allergens: ${state.notes.trim()}`);
-        }
-
-        lines.push(
-          "--------------------------------",
-          `TOTAL ESTIMATE: ${formatPHP(breakdown.total)}`,
-          `50% DOWNPAYMENT: ${formatPHP(breakdown.downpayment)}`,
-          `50% BALANCE ON PICKUP: ${formatPHP(breakdown.balance)}`,
-          "--------------------------------",
-          "Please confirm slot availability & payment details. Thank you!"
-        );
-
-        return lines.join("\n");
-      }
-
-      function escapeHtml(str) {
-        return str
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function renderSummary() {
-        const b = getOrderBreakdown();
-
-        const rows = [
-          { label: b.size.summaryLabel, price: formatPHP(b.size.price) },
-          { label: `Flavor: ${b.flavor.name}`, price: b.flavor.add ? `+${formatPHP(b.flavor.add)}` : "Included" },
-          { label: `Filling: ${b.filling.name}`, price: b.filling.add ? `+${formatPHP(b.filling.add)}` : "Included" }
-        ];
-
-        b.addons.forEach((a) => {
-          rows.push({ label: a.name, price: `+${formatPHP(a.add)}` });
-        });
-
-        el.summaryItems.innerHTML = rows.map((r) => `
-          <div class="summary-row">
-            <span>${escapeHtml(r.label)}</span>
-            <span class="fw-semibold text-nowrap">${r.price}</span>
-          </div>
-        `).join("");
-
-        const colorLabel = state.customColorNote.trim()
-          ? `${b.color.name} — ${state.customColorNote.trim()}`
-          : b.color.name;
-
-        el.summaryDetails.innerHTML = `
-          <div class="mb-1"><strong>Theme:</strong> ${escapeHtml(colorLabel)}</div>
-          <div class="mb-1"><strong>Dedication:</strong> ${state.dedication.trim() ? `"${escapeHtml(state.dedication.trim())}"` : "None"}</div>
-          <div class="mb-1"><strong>Pickup:</strong> ${escapeHtml(formatDisplayDate(state.pickupDate))}${state.pickupTime ? ` (${escapeHtml(state.pickupTime)})` : ""}</div>
-          <div><strong>Customer:</strong> ${state.customerName.trim() ? escapeHtml(state.customerName.trim()) : "—"}${state.customerContact.trim() ? ` • ${escapeHtml(state.customerContact.trim())}` : ""}</div>
-        `;
-
-        const totalFmt = formatPHP(b.total);
-        const dpFmt = formatPHP(b.downpayment);
-        const balFmt = formatPHP(b.balance);
-
-        el.totalPriceDisplay.textContent = totalFmt;
-        el.downpaymentDisplay.textContent = dpFmt;
-        el.balanceDisplay.textContent = balFmt;
-        el.mobileTotalDisplay.textContent = totalFmt;
-        el.mobileDpDisplay.textContent = dpFmt;
-
-        el.messengerPreviewPre.textContent = buildMessengerText(b);
-      }
-
-      function showAlert(type, title, message) {
-        el.copyAlertContainer.innerHTML = `
-          <div class="alert alert-${type} alert-dismissible fade show py-2 px-3 small mb-3 rounded-3" role="alert">
-            <strong>${escapeHtml(title)}</strong> ${escapeHtml(message)}
-            <button type="button" class="btn-close btn-sm" data-bs-dismiss="alert" aria-label="Close" style="padding: 0.6rem;"></button>
-          </div>
-        `;
-      }
-
-      function validateForm() {
-        const requiredFields = [
-          el.pickupDate,
-          el.pickupTime,
-          el.customerName,
-          el.customerContact
-        ];
-        let firstInvalid = null;
-
-        requiredFields.forEach((field) => {
-          const val = field.value.trim();
-          if (!val) {
-            field.classList.add("is-invalid");
-            if (!firstInvalid) firstInvalid = field;
-          } else {
-            field.classList.remove("is-invalid");
-          }
-        });
-
-        if (firstInvalid) {
-          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
-          firstInvalid.focus({ preventScroll: true });
-          showAlert("warning", "Almost there!", "Please fill in your pickup date/time, name, and contact details before copying.");
-          return false;
-        }
-        return true;
-      }
-
-      async function copyTextToClipboard(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(text);
-            return true;
-          } catch (_) {
-            // Fall through to execCommand fallback
-          }
-        }
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.top = "-9999px";
-        textarea.style.left = "-9999px";
-        document.body.appendChild(textarea);
-        textarea.focus();
-        textarea.select();
-        let copied = false;
-        try {
-          copied = document.execCommand("copy");
-        } catch (_) {
-          copied = false;
-        }
-        document.body.removeChild(textarea);
-        return copied;
-      }
-
-      async function handleCopyOrder() {
-        if (!validateForm()) return;
-
-        const breakdown = getOrderBreakdown();
-        const summaryText = buildMessengerText(breakdown);
-        const success = await copyTextToClipboard(summaryText);
-
-        if (success) {
-          showAlert(
-            "success",
-            "Copied to clipboard!",
-            "Your DAM'G Delights order summary is ready to paste into Messenger."
-          );
-          const originalLabel = el.copyMessengerBtn.querySelector("span").textContent;
-          el.copyMessengerBtn.querySelector("span").textContent = "Copied! Ready for Messenger";
-          setTimeout(() => {
-            el.copyMessengerBtn.querySelector("span").textContent = originalLabel;
-          }, 2600);
-        } else {
-          showAlert(
-            "info",
-            "Clipboard blocked:",
-            "Open 'Preview Messenger Text' below to select and copy your order summary manually."
-          );
-        }
-
-        // On mobile, scroll summary alert into view when tapped from bottom bar
-        el.copyAlertContainer.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
-
-      function bindEvents() {
-        // Cake size selection (click & keyboard)
-        el.sizeOptionsGrid.addEventListener("click", (e) => {
-          const card = e.target.closest(".size-card");
-          if (!card) return;
-          state.sizeId = card.dataset.sizeId;
-          renderSizes();
-          updateCakePreview();
-          renderSummary();
-        });
-
-        el.sizeOptionsGrid.addEventListener("keydown", (e) => {
-          if (e.key !== "Enter" && e.key !== " ") return;
-          const card = e.target.closest(".size-card");
-          if (!card) return;
-          e.preventDefault();
-          state.sizeId = card.dataset.sizeId;
-          renderSizes();
-          updateCakePreview();
-          renderSummary();
-        });
-
-        // Flavor & Filling
-        el.flavorSelect.addEventListener("change", (e) => {
-          state.flavorId = e.target.value;
-          renderSummary();
-        });
-
-        el.fillingSelect.addEventListener("change", (e) => {
-          state.fillingId = e.target.value;
-          renderSummary();
-        });
-
-        // Add-ons
-        el.addonsContainer.addEventListener("change", (e) => {
-          if (!e.target.classList.contains("addon-checkbox")) return;
-          const id = e.target.value;
-          if (e.target.checked) {
-            state.addonIds.add(id);
-          } else {
-            state.addonIds.delete(id);
-          }
-          renderAddons();
-          updateCakePreview();
-          renderSummary();
-        });
-
-        // Color swatches
-        el.colorSwatches.addEventListener("click", (e) => {
-          const btn = e.target.closest(".swatch-btn");
-          if (!btn) return;
-          state.colorId = btn.dataset.colorId;
-          renderColors();
-          updateCakePreview();
-          renderSummary();
-          if (state.colorId === "custom") {
-            el.customColorInput.focus();
-          }
-        });
-
-        el.customColorInput.addEventListener("input", (e) => {
-          state.customColorNote = e.target.value;
-          updateCakePreview();
-          renderSummary();
-        });
-
-        // Dedication text & presets
-        el.dedicationInput.addEventListener("input", (e) => {
-          state.dedication = e.target.value;
-          updateCakePreview();
-          renderSummary();
-        });
-
-        document.querySelectorAll(".chip-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const preset = btn.dataset.preset;
-            state.dedication = preset;
-            el.dedicationInput.value = preset;
-            updateCakePreview();
-            renderSummary();
-          });
-        });
-
-        // Schedule & customer inputs
-        el.pickupDate.addEventListener("change", (e) => {
-          state.pickupDate = e.target.value;
-          e.target.classList.remove("is-invalid");
-          renderSummary();
-        });
-
-        el.pickupTime.addEventListener("change", (e) => {
-          state.pickupTime = e.target.value;
-          e.target.classList.remove("is-invalid");
-          renderSummary();
-        });
-
-        el.customerName.addEventListener("input", (e) => {
-          state.customerName = e.target.value;
-          e.target.classList.remove("is-invalid");
-          renderSummary();
-        });
-
-        el.customerContact.addEventListener("input", (e) => {
-          state.customerContact = e.target.value;
-          e.target.classList.remove("is-invalid");
-          renderSummary();
-        });
-
-        el.orderNotes.addEventListener("input", (e) => {
-          state.notes = e.target.value;
-          renderSummary();
-        });
-
-        // Copy buttons
-        el.copyMessengerBtn.addEventListener("click", handleCopyOrder);
-        el.mobileCopyBtn.addEventListener("click", handleCopyOrder);
-
-        // Reset button
-        el.resetOrderBtn.addEventListener("click", () => {
-          state.sizeId = CAKE_SIZES[0].id;
-          state.flavorId = FLAVORS[0].id;
-          state.fillingId = FILLINGS[0].id;
-          state.addonIds.clear();
-          state.colorId = ICING_COLORS[0].id;
-          state.customColorNote = "";
-          state.dedication = "";
-          state.pickupDate = getLocalISODate(2);
-          state.pickupTime = "1:00 PM - 3:00 PM";
-          state.customerName = "";
-          state.customerContact = "";
-          state.notes = "";
-
-          el.customColorInput.value = "";
-          el.dedicationInput.value = "";
-          el.pickupDate.value = state.pickupDate;
-          el.pickupTime.value = state.pickupTime;
-          el.customerName.value = "";
-          el.customerContact.value = "";
-          el.orderNotes.value = "";
-          [el.pickupDate, el.pickupTime, el.customerName, el.customerContact].forEach((f) =>
-            f.classList.remove("is-invalid")
-          );
-          el.copyAlertContainer.innerHTML = "";
-
-          renderSizes();
-          renderSelects();
-          renderAddons();
-          renderColors();
-          updateCakePreview();
-          renderSummary();
-        });
-      }
-
-      function init() {
-        const minDate = getLocalISODate(0);
-        const defaultPickup = getLocalISODate(2);
-        el.pickupDate.min = minDate;
-        el.pickupDate.value = defaultPickup;
-        state.pickupDate = defaultPickup;
-
-        el.pickupTime.value = "1:00 PM - 3:00 PM";
-        state.pickupTime = "1:00 PM - 3:00 PM";
-
-        renderSizes();
-        renderSelects();
-        renderAddons();
-        renderColors();
-        updateCakePreview();
-        renderSummary();
-        bindEvents();
-      }
-
-      init();
-    })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./database.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
