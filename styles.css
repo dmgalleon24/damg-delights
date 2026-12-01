@@ -385,6 +385,46 @@
       background-color: #fffaf7;
     }
 
+    .cake-interior-preview {
+      display: grid;
+      grid-template-columns: minmax(100px, 0.8fr) minmax(0, 1.2fr);
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--border-warm);
+      border-radius: 0.75rem;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .cake-interior-svg {
+      display: block;
+      width: 100%;
+      max-height: 92px;
+    }
+
+    .cake-interior-details {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 0.15rem;
+      color: var(--text-cocoa);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    .cake-interior-eyebrow {
+      color: var(--text-muted-warm);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .cake-theme-note {
+      color: var(--text-muted-warm);
+      overflow-wrap: anywhere;
+    }
+
     .cake-badge-check {
       color: var(--accent-terracotta-dark);
       font-weight: 800;
@@ -405,6 +445,14 @@
       .cake-badge {
         font-size: 0.58rem;
         padding: 0.15rem 0.42rem;
+      }
+      .cake-interior-preview {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 0.5rem;
+        padding: 0.55rem;
+      }
+      .cake-interior-details {
+        font-size: 0.7rem;
       }
     }
 

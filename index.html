@@ -313,7 +313,7 @@
               <h2 class="h5 fw-bold mb-0">Live Cake Preview</h2>
               <span class="badge rounded-pill bg-light text-dark border px-2 py-1 small" id="previewSizeBadge">Solo Bento Cake (4x2)</span>
             </div>
-            <p class="small text-warm-muted mb-3">Updates live as you customize your size, frosting, and add-ons.</p>
+            <p class="small text-warm-muted mb-3">Updates live with your cake choice, flavor, filling, icing, dedication, and add-ons.</p>
 
             <!-- 3D Isometric Cake Stage with Pointer Callouts -->
             <div class="isometric-stage" id="isometricStage" aria-label="3D isometric live cake preview">
@@ -442,6 +442,28 @@
               </svg>
             </div>
 
+            <div class="cake-interior-preview mt-3" id="cakeInteriorPreview" aria-live="polite">
+              <svg class="cake-interior-svg" viewBox="0 0 170 110" role="img" aria-labelledby="interiorPreviewTitle">
+                <title id="interiorPreviewTitle">Cake flavor and filling cross-section</title>
+                <path d="M22 24 L100 24 L145 44 L67 44 Z" fill="var(--cake-icing-color, #FAF3E8)" stroke="#bba492" stroke-width="1.2" />
+                <path d="M22 24 L67 44 L67 91 L22 71 Z" fill="var(--cake-flavor-color, #e9bf7a)" opacity="0.76" stroke="#bba492" stroke-width="1.2" />
+                <rect x="67" y="44" width="78" height="10" fill="var(--cake-flavor-color, #e9bf7a)" />
+                <rect x="67" y="54" width="78" height="7" fill="var(--cake-filling-color, #fff0cf)" />
+                <rect x="67" y="61" width="78" height="12" fill="var(--cake-flavor-color, #e9bf7a)" />
+                <rect x="67" y="73" width="78" height="7" fill="var(--cake-filling-color, #fff0cf)" />
+                <rect x="67" y="80" width="78" height="11" fill="var(--cake-flavor-color, #e9bf7a)" />
+                <path d="M67 44 L145 44 L145 91 L67 91 Z" fill="none" stroke="#bba492" stroke-width="1.2" />
+                <path d="M22 71 L67 91 L145 91" fill="none" stroke="#bba492" stroke-width="1.2" />
+                <path d="M24 24 L100 24 L145 44" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8" />
+              </svg>
+              <div class="cake-interior-details">
+                <span class="cake-interior-eyebrow">Inside your cake</span>
+                <strong id="previewFlavorLabel">Vanilla Bean Sponge</strong>
+                <span>Filling: <strong id="previewFillingLabel">Whipped Vanilla Buttercream</strong></span>
+                <span class="cake-theme-note" id="previewThemeLabel">Warm Ivory buttercream finish</span>
+              </div>
+            </div>
+
             <!-- Active Feature Check Pills -->
             <div class="d-flex flex-wrap gap-1.5 mt-3 pt-2 border-top" style="border-color: var(--border-warm) !important;" id="previewPillsContainer">
               <span class="badge bg-subtle-success text-success border border-success-subtle rounded-pill px-2 py-1 small d-flex align-items-center gap-1">
@@ -452,7 +474,7 @@
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                 <span id="pillColorName">Warm Ivory</span>
               </span>
-              <span class="badge bg-subtle-success text-success border border-success-subtle rounded-pill px-2 py-1 small d-flex align-items-center gap-1" id="pillAddonIndicator" style="display: none !important;">
+              <span class="badge bg-subtle-success text-success border border-success-subtle rounded-pill px-2 py-1 small align-items-center gap-1" id="pillAddonIndicator" style="display: none !important;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
                 <span id="pillAddonText">Add-ons Active</span>
               </span>

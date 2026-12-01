@@ -75,19 +75,19 @@
       ];
 
       const FLAVORS = [
-        { id: "vanilla", name: "Vanilla Bean Sponge", add: 0 },
-        { id: "choco", name: "Moist Chocolate Fudge", add: 0 },
-        { id: "mocha", name: "Classic Espresso Mocha", add: 50 },
-        { id: "red-velvet", name: "Red Velvet", add: 80 },
-        { id: "strawberry", name: "Strawberry Shortcake", add: 100 }
+        { id: "vanilla", name: "Vanilla Bean Sponge", add: 0, previewColor: "#e9bf7a" },
+        { id: "choco", name: "Moist Chocolate Fudge", add: 0, previewColor: "#59382f" },
+        { id: "mocha", name: "Classic Espresso Mocha", add: 50, previewColor: "#8b5a40" },
+        { id: "red-velvet", name: "Red Velvet", add: 80, previewColor: "#b83c4a" },
+        { id: "strawberry", name: "Strawberry Shortcake", add: 100, previewColor: "#e88198" }
       ];
 
       const FILLINGS = [
-        { id: "buttercream", name: "Whipped Vanilla Buttercream", add: 0 },
-        { id: "ganache", name: "Dark Chocolate Ganache", add: 60 },
-        { id: "caramel", name: "Salted Caramel", add: 70 },
-        { id: "cream-cheese", name: "Cream Cheese Frosting", add: 80 },
-        { id: "berry", name: "Fresh Berry Compote", add: 100 }
+        { id: "buttercream", name: "Whipped Vanilla Buttercream", add: 0, previewColor: "#fff0cf" },
+        { id: "ganache", name: "Dark Chocolate Ganache", add: 60, previewColor: "#40251f" },
+        { id: "caramel", name: "Salted Caramel", add: 70, previewColor: "#c9782f" },
+        { id: "cream-cheese", name: "Cream Cheese Frosting", add: 80, previewColor: "#f2e3d2" },
+        { id: "berry", name: "Fresh Berry Compote", add: 100, previewColor: "#c43b5b" }
       ];
 
       const ADDONS = [
@@ -135,6 +135,10 @@
         dedicationCount: document.getElementById("dedicationCount"),
         cakePreviewBox: document.getElementById("cakePreviewBox"),
         cakePreviewText: document.getElementById("cakePreviewText"),
+        cakeInteriorPreview: document.getElementById("cakeInteriorPreview"),
+        previewFlavorLabel: document.getElementById("previewFlavorLabel"),
+        previewFillingLabel: document.getElementById("previewFillingLabel"),
+        previewThemeLabel: document.getElementById("previewThemeLabel"),
         pickupDate: document.getElementById("pickupDate"),
         pickupTime: document.getElementById("pickupTime"),
         customerName: document.getElementById("customerName"),
@@ -352,13 +356,13 @@
         // 1. 12-pc Cupcakes Layout
         if (sizeId === "cupcakes-12pcs-3oz") {
           geomContainer.innerHTML = `
-            <g transform="translate(180, 152)">
-              <rect x="-86" y="-18" width="172" height="44" rx="10" fill="#fffdf9" stroke="#d5c0b0" stroke-width="1.3" filter="url(#softContact)" />
-              ${Array.from({ length: 8 }, (_, idx) => {
+            <g transform="translate(180, 145)">
+              <rect x="-88" y="-16" width="176" height="67" rx="10" fill="#fffdf9" stroke="#d5c0b0" stroke-width="1.3" filter="url(#softContact)" />
+              ${Array.from({ length: 12 }, (_, idx) => {
                 const col = idx % 4;
                 const row = Math.floor(idx / 4);
                 const xPos = -57 + col * 38;
-                const yPos = row === 0 ? -16 : 6;
+                const yPos = -5 + row * 19;
                 return `
                   <g transform="translate(${xPos}, ${yPos})">
                     <path d="M -12 2 L -9 16 C -4 19 4 19 9 16 L 12 2 Z" fill="#d9b99b" stroke="#b08d6c" stroke-width="1" />
@@ -385,11 +389,11 @@
               </g>
             `;
           }
-          if (topperStick) topperStick.setAttribute("y1", "134");
+          if (topperStick) topperStick.setAttribute("y1", "129");
           if (dedicationContainer) {
             dedicationContainer.innerHTML = dedicationText
-              ? `<rect x="115" y="178" width="130" height="18" rx="9" fill="#ffffff" stroke="#d8c3b2" stroke-width="1" />
-                 <text x="180" y="190" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="9.5" fill="${textColor}" text-anchor="middle">${escapeHtml(dedicationText.slice(0, 28))}</text>`
+              ? `<rect x="115" y="108" width="130" height="18" rx="9" fill="#ffffff" stroke="#d8c3b2" stroke-width="1" />
+                 <text x="180" y="120" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="9.5" fill="${textColor}" text-anchor="middle">${escapeHtml(dedicationText.slice(0, 28))}</text>`
               : "";
           }
           return;
@@ -398,10 +402,10 @@
         // 2. Bento Cake Combo (4x2 + 8 Cupcakes)
         if (sizeId === "bento-combo-4x2") {
           const bCx = 136;
-          const bRx = 46;
-          const bRy = 13;
+          const bRx = 43;
+          const bRy = 12;
           const bTop = 122;
-          const bBot = 172;
+          const bBot = 166;
 
           geomContainer.innerHTML = `
             <g>
@@ -409,13 +413,14 @@
               <ellipse cx="${bCx}" cy="${bTop}" rx="${bRx}" ry="${bRy}" fill="url(#topCap3DGrad)" stroke="#bba492" stroke-width="1.1" />
               <ellipse cx="${bCx}" cy="${bTop - 0.5}" rx="${bRx - 3}" ry="${bRy - 2}" fill="#ffffff" opacity="0.3" />
             </g>
+            <rect x="184" y="120" width="140" height="62" rx="9" fill="#fffdf9" stroke="#d5c0b0" stroke-width="1.3" filter="url(#softContact)" />
             ${[
-              [212, 134], [242, 138],
-              [208, 162], [238, 166]
+              [201, 135], [232, 135], [263, 135], [294, 135],
+              [201, 164], [232, 164], [263, 164], [294, 164]
             ].map(([ux, uy]) => `
               <g transform="translate(${ux}, ${uy})">
-                <path d="M -11 2 L -8 15 C -3 18 3 18 8 15 L 11 2 Z" fill="#d9b99b" stroke="#b08d6c" stroke-width="1" />
-                <ellipse cx="0" cy="0" rx="13" ry="8" fill="url(#frosting3DGrad)" stroke="#bba492" stroke-width="1" />
+                <path d="M -8 1 L -6 10 C -2 12 2 12 6 10 L 8 1 Z" fill="#d9b99b" stroke="#b08d6c" stroke-width="0.8" />
+                <ellipse cx="0" cy="0" rx="9" ry="5.5" fill="url(#frosting3DGrad)" stroke="#bba492" stroke-width="0.8" />
               </g>
             `).join("")}
           `;
@@ -436,9 +441,9 @@
           }
           if (topperStick) topperStick.setAttribute("y1", String(bTop));
           if (dedicationContainer) {
-            const lines = wrapDedicationLines(dedicationText, 16);
+            const lines = wrapDedicationLines(dedicationText, 12);
             dedicationContainer.innerHTML = lines.map((line, i) => `
-              <text x="${bCx}" y="${bTop + 22 + i * 11}" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="9" fill="${textColor}" text-anchor="middle">${escapeHtml(line)}</text>
+              <text x="${bCx}" y="${bTop + 3 + (i - (lines.length - 1) / 2) * 8}" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="7.5" fill="${textColor}" text-anchor="middle">${escapeHtml(line)}</text>
             `).join("");
           }
           return;
@@ -566,15 +571,16 @@
           `;
         }
 
-        // Dynamic Dedication Calligraphy placed cleanly on upper front face below piping
+        // Dynamic dedication is piped across the top surface.
         if (dedicationContainer) {
           const lines = wrapDedicationLines(dedicationText, rx >= 72 ? 22 : 18);
-          const startY = yTop + ry + (bodyHeight > 65 ? 16 : 12);
-          const fontSize = rx >= 72 ? 11.2 : 10;
+          const fontSize = rx >= 72 ? 9.5 : 8.5;
+          const lineHeight = fontSize + 1.5;
+          const startY = yTop + 2 - ((lines.length - 1) * lineHeight) / 2;
           dedicationContainer.innerHTML = lines.map((line, i) => `
             <text
               x="${cx}"
-              y="${(startY + i * (fontSize + 2.5)).toFixed(1)}"
+              y="${(startY + i * lineHeight).toFixed(1)}"
               font-family="Georgia, serif"
               font-style="italic"
               font-weight="bold"
@@ -590,6 +596,8 @@
       function updateCakePreview() {
         const sizeObj = CAKE_SIZES.find((s) => s.id === state.sizeId) || CAKE_SIZES[0];
         const colorObj = ICING_COLORS.find((c) => c.id === state.colorId) || ICING_COLORS[0];
+        const flavorObj = FLAVORS.find((f) => f.id === state.flavorId) || FLAVORS[0];
+        const fillingObj = FILLINGS.find((f) => f.id === state.fillingId) || FILLINGS[0];
 
         // 1. Dedication counter & Step 3 inline plaque box
         el.dedicationCount.textContent = `${state.dedication.length} / 50`;
@@ -640,6 +648,19 @@
           colorLabelEl.textContent = `${colorObj.name} Icing`;
         }
 
+        if (el.cakeInteriorPreview) {
+          el.cakeInteriorPreview.style.setProperty("--cake-flavor-color", flavorObj.previewColor);
+          el.cakeInteriorPreview.style.setProperty("--cake-filling-color", fillingObj.previewColor);
+          el.cakeInteriorPreview.style.setProperty("--cake-icing-color", mainCol);
+        }
+        if (el.previewFlavorLabel) el.previewFlavorLabel.textContent = flavorObj.name;
+        if (el.previewFillingLabel) el.previewFillingLabel.textContent = fillingObj.name;
+        if (el.previewThemeLabel) {
+          el.previewThemeLabel.textContent = state.customColorNote.trim()
+            ? `Theme note: ${state.customColorNote.trim()}`
+            : `${colorObj.name} buttercream finish`;
+        }
+
         // 5. Render 3D Cake Geometry & Aligned Add-on Layers
         renderDynamic3DCakeGeometry(sizeObj.id, dedicationText, textColor);
 
@@ -673,6 +694,8 @@
         if (previewSizeBadge) previewSizeBadge.textContent = sizeObj.summaryLabel || sizeObj.name;
         if (pillSizeName) pillSizeName.textContent = sizeObj.summaryLabel || sizeObj.name;
         if (pillColorName) pillColorName.textContent = colorObj.name;
+        const stage = document.getElementById("isometricStage");
+        if (stage) stage.setAttribute("aria-label", `Live preview: ${sizeObj.summaryLabel || sizeObj.name}`);
 
         if (pillAddonIndicator) {
           if (state.addonIds.size > 0) {
@@ -975,11 +998,13 @@
         // Flavor & Filling
         el.flavorSelect.addEventListener("change", (e) => {
           state.flavorId = e.target.value;
+          updateCakePreview();
           renderSummary();
         });
 
         el.fillingSelect.addEventListener("change", (e) => {
           state.fillingId = e.target.value;
+          updateCakePreview();
           renderSummary();
         });
 
