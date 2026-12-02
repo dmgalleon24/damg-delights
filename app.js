@@ -1,6 +1,8 @@
 (function () {
       "use strict";
 
+      const MAX_DEDICATION_LENGTH = 30;
+
       const BENTO_AND_COMBO_ITEMS = [
         {
           id: "bento-solo-4x2",
@@ -11,11 +13,11 @@
           price: 200
         },
         {
-          id: "bento-special-4x2",
+          id: "bento-special-4x3",
           name: "Special Bento Cake",
-          dimensions: "4x2",
-          details: "4x2 in • Transparent/Cake Box",
-          summaryLabel: "Special Bento Cake (4x2, Transparent/Cake Box)",
+          dimensions: "4x3",
+          details: "4x3 in • Transparent/Cake Box",
+          summaryLabel: "Special Bento Cake (4x3, Transparent/Cake Box)",
           price: 250
         },
         {
@@ -75,34 +77,30 @@
       ];
 
       const FLAVORS = [
-        { id: "vanilla", name: "Vanilla Bean Sponge", add: 0, previewColor: "#e9bf7a" },
-        { id: "choco", name: "Moist Chocolate Fudge", add: 0, previewColor: "#59382f" },
-        { id: "mocha", name: "Classic Espresso Mocha", add: 50, previewColor: "#8b5a40" },
-        { id: "red-velvet", name: "Red Velvet", add: 80, previewColor: "#b83c4a" },
-        { id: "strawberry", name: "Strawberry Shortcake", add: 100, previewColor: "#e88198" }
+        { id: "vanilla-chiffon", name: "Vanilla Chiffon", add: 0, previewColor: "#f0d39a" },
+        { id: "chocolate-fudge", name: "Moist Chocolate Fudge", add: 0, previewColor: "#59382f" }
       ];
 
       const FILLINGS = [
-        { id: "buttercream", name: "Whipped Vanilla Buttercream", add: 0, previewColor: "#fff0cf" },
-        { id: "ganache", name: "Dark Chocolate Ganache", add: 60, previewColor: "#40251f" },
-        { id: "caramel", name: "Salted Caramel", add: 70, previewColor: "#c9782f" },
-        { id: "cream-cheese", name: "Cream Cheese Frosting", add: 80, previewColor: "#f2e3d2" },
-        { id: "berry", name: "Fresh Berry Compote", add: 100, previewColor: "#c43b5b" }
+        { id: "chocolate", name: "Chocolate", add: 0, previewColor: "#59382f" },
+        { id: "ube", name: "Ube", add: 0, previewColor: "#9b79c9" },
+        { id: "strawberry", name: "Strawberry", add: 0, previewColor: "#e88198" }
       ];
 
       const ADDONS = [
-        { id: "piping", name: "Vintage Lambeth / Ruffle Piping", add: 120 },
-        { id: "topper", name: "Custom Acrylic / Name Topper", add: 100 },
-        { id: "berries", name: "Fresh Berries / Edible Flowers Garnish", add: 150 }
+        { id: "topper", name: "Happy Birthday Cake Topper", add: 30 },
+        { id: "topper-balls", name: "Cake Topper Balls", add: 50 }
       ];
 
       const ICING_COLORS = [
-        { id: "ivory", name: "Warm Ivory", hex: "#FAF3E8", textColor: "#3E2723" },
-        { id: "blush", name: "Blush Pink", hex: "#F7D9D9", textColor: "#4A2525" },
-        { id: "sage", name: "Sage Green", hex: "#D6E2D0", textColor: "#2C3B28" },
-        { id: "sky", name: "Pastel Sky", hex: "#D4E6F1", textColor: "#223A4A" },
-        { id: "lavender", name: "Lavender Mist", hex: "#E5DCF0", textColor: "#382B4A" },
-        { id: "cocoa", name: "Cocoa Cream", hex: "#DFC8B6", textColor: "#3E2723" },
+        { id: "white", name: "White", hex: "#FFF9F2", textColor: "#3E2723" },
+        { id: "red", name: "Red", hex: "#E53935", textColor: "#FFFFFF" },
+        { id: "blue", name: "Blue", hex: "#2878D0", textColor: "#FFFFFF" },
+        { id: "yellow", name: "Yellow", hex: "#FDD835", textColor: "#3E2723" },
+        { id: "pink", name: "Pink", hex: "#F48FB1", textColor: "#4A2525" },
+        { id: "green", name: "Green", hex: "#43A047", textColor: "#FFFFFF" },
+        { id: "purple", name: "Purple", hex: "#8E5CC2", textColor: "#FFFFFF" },
+        { id: "orange", name: "Orange", hex: "#FB8C00", textColor: "#3E2723" },
         { id: "custom", name: "Custom Theme", hex: "linear-gradient(135deg, #F7D9D9, #FAF3E8, #D4E6F1)", textColor: "#3E2723" }
       ];
 
@@ -115,19 +113,17 @@
         customColorNote: "",
         dedication: "",
         pickupDate: "",
-        pickupTime: "",
+        pickupTime: "1:00 PM - 2:00 PM",
+        customerType: "",
         customerName: "",
         customerContact: "",
         notes: ""
       };
-      let databaseUser = null;
-      let authMode = "signin";
-
       const el = {
         form: document.getElementById("cakeOrderForm"),
         sizeOptionsGrid: document.getElementById("sizeOptionsGrid"),
-        flavorSelect: document.getElementById("flavorSelect"),
-        fillingSelect: document.getElementById("fillingSelect"),
+        flavorOptions: document.getElementById("flavorOptions"),
+        fillingOptions: document.getElementById("fillingOptions"),
         addonsContainer: document.getElementById("addonsContainer"),
         colorSwatches: document.getElementById("colorSwatches"),
         customColorInput: document.getElementById("customColorInput"),
@@ -141,6 +137,8 @@
         previewThemeLabel: document.getElementById("previewThemeLabel"),
         pickupDate: document.getElementById("pickupDate"),
         pickupTime: document.getElementById("pickupTime"),
+        customerType: document.getElementById("customerType"),
+        customerTypeFirst: document.getElementById("customerTypeFirst"),
         customerName: document.getElementById("customerName"),
         customerContact: document.getElementById("customerContact"),
         orderNotes: document.getElementById("orderNotes"),
@@ -148,9 +146,12 @@
         summaryDetails: document.getElementById("summaryDetails"),
         totalPriceDisplay: document.getElementById("totalPriceDisplay"),
         downpaymentDisplay: document.getElementById("downpaymentDisplay"),
+        downpaymentLabel: document.getElementById("downpaymentLabel"),
+        balanceLabel: document.getElementById("balanceLabel"),
         balanceDisplay: document.getElementById("balanceDisplay"),
         mobileTotalDisplay: document.getElementById("mobileTotalDisplay"),
         mobileDpDisplay: document.getElementById("mobileDpDisplay"),
+        mobileDpLabel: document.getElementById("mobileDpLabel"),
         copyMessengerBtn: document.getElementById("copyMessengerBtn"),
         saveCakeOrderBtn: document.getElementById("saveCakeOrderBtn"),
         mobileCopyBtn: document.getElementById("mobileCopyBtn"),
@@ -246,18 +247,30 @@
         el.sizeOptionsGrid.innerHTML = bentoHtml + roundHtml;
       }
 
-      function renderSelects() {
-        el.flavorSelect.innerHTML = FLAVORS.map((f) => {
-          const suffix = f.add > 0 ? ` (+${formatPHP(f.add)})` : " (Included)";
-          return `<option value="${f.id}">${f.name}${suffix}</option>`;
+      function renderSelectionCards(container, options, selectedId, groupName) {
+        container.innerHTML = options.map((option) => {
+          const selected = selectedId === option.id;
+          return `
+            <label class="selection-card ${selected ? "selected" : ""}">
+              <input class="selection-radio visually-hidden" type="radio" name="${groupName}" value="${option.id}" ${selected ? "checked" : ""} />
+              <span class="selection-card-content">
+                <span class="fw-semibold">${option.name}</span>
+                <span class="small text-warm-muted">${option.add ? `+${formatPHP(option.add)}` : "No extra charge"}</span>
+              </span>
+            </label>
+          `;
         }).join("");
-        el.flavorSelect.value = state.flavorId;
+      }
 
-        el.fillingSelect.innerHTML = FILLINGS.map((f) => {
-          const suffix = f.add > 0 ? ` (+${formatPHP(f.add)})` : " (Included)";
-          return `<option value="${f.id}">${f.name}${suffix}</option>`;
-        }).join("");
-        el.fillingSelect.value = state.fillingId;
+      function renderSelections() {
+        renderSelectionCards(el.flavorOptions, FLAVORS, state.flavorId, "flavor");
+        renderSelectionCards(el.fillingOptions, FILLINGS, state.fillingId, "filling");
+      }
+
+      function syncSelectedCards(container) {
+        container.querySelectorAll(".selection-card").forEach((card) => {
+          card.classList.toggle("selected", card.querySelector("input").checked);
+        });
       }
 
       function renderAddons() {
@@ -382,10 +395,10 @@
           if (berriesContainer) {
             berriesContainer.innerHTML = `
               <g transform="translate(123, 132)">
-                <circle cx="0" cy="0" r="4" fill="#e74c3c" />
-                <circle cx="38" cy="0" r="3.5" fill="#2980b9" />
-                <circle cx="76" cy="0" r="4" fill="#e74c3c" />
-                <circle cx="114" cy="0" r="3.5" fill="#2980b9" />
+                <circle cx="0" cy="0" r="4" fill="#f48fb1" stroke="#fff" stroke-width="1" />
+                <circle cx="38" cy="0" r="3.5" fill="#fdd835" stroke="#fff" stroke-width="1" />
+                <circle cx="76" cy="0" r="4" fill="#8e5cc2" stroke="#fff" stroke-width="1" />
+                <circle cx="114" cy="0" r="3.5" fill="#43a047" stroke="#fff" stroke-width="1" />
               </g>
             `;
           }
@@ -393,7 +406,7 @@
           if (dedicationContainer) {
             dedicationContainer.innerHTML = dedicationText
               ? `<rect x="115" y="108" width="130" height="18" rx="9" fill="#ffffff" stroke="#d8c3b2" stroke-width="1" />
-                 <text x="180" y="120" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="9.5" fill="${textColor}" text-anchor="middle">${escapeHtml(dedicationText.slice(0, 28))}</text>`
+                 <text x="180" y="120" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="${dedicationText.length > 22 ? 7 : 9.5}" fill="${textColor}" text-anchor="middle">${escapeHtml(dedicationText.slice(0, MAX_DEDICATION_LENGTH))}</text>`
               : "";
           }
           return;
@@ -433,9 +446,10 @@
           }
           if (berriesContainer) {
             berriesContainer.innerHTML = `
-              <g transform="translate(${bCx - 26}, ${bTop - 4})">
-                <path d="M 0 -2 C -5 -2 -6 -9 0 -13 C 6 -9 5 -2 0 -2 Z" fill="#e74c3c" />
-                <circle cx="9" cy="-2" r="4" fill="#2980b9" />
+              <g transform="translate(${bCx - 26}, ${bTop - 4})" stroke="#ffffff" stroke-width="1">
+                <circle cx="-4" cy="-2" r="4" fill="#f48fb1" />
+                <circle cx="7" cy="-5" r="4" fill="#fdd835" />
+                <circle cx="17" cy="-1" r="4" fill="#8e5cc2" />
               </g>
             `;
           }
@@ -457,7 +471,7 @@
         if (sizeId.startsWith("bento-")) {
           rx = 60;
           ry = 15.5;
-          bodyHeight = 48;
+          bodyHeight = sizeId === "bento-special-4x3" ? 56 : 48;
         } else if (sizeId.startsWith("round-4x")) {
           const h = parseInt(sizeId.replace("round-4x", ""), 10) || 3;
           rx = 60;
@@ -521,52 +535,16 @@
           `;
         }
 
-        // Dynamic Fresh Berries & Edible Flowers Garnish aligned to top-left rim & bottom-right base
+        // Cake topper balls aligned to the selected cake's top surface
         if (berriesContainer) {
-          const bx = cx - rx * 0.58;
-          const by = yTop - ry * 0.15;
-          const rxBase = cx + rx * 0.56;
-          const ryBase = yBottom + ry * 0.65;
-
+          const ballRadius = Math.max(3, Math.min(5, rx / 14));
           berriesContainer.innerHTML = `
-            <!-- Top-Left Rim Berry & Blossom Cluster -->
-            <g transform="translate(${bx.toFixed(1)}, ${by.toFixed(1)})">
-              <!-- Mint Leaves -->
-              <ellipse cx="-10" cy="2" rx="7" ry="3.5" transform="rotate(-25 -10 2)" fill="#4f8a4b" />
-              <ellipse cx="14" cy="-5" rx="6.5" ry="3.2" transform="rotate(20 14 -5)" fill="#5fa05a" />
-              <!-- Plump Strawberry 1 -->
-              <path d="M -3 3 C -10 3 -12 -6 -3 -12 C 6 -6 4 3 -3 3 Z" fill="#d93829" />
-              <path d="M -3 -12 L -7 -16 L -3 -14 L 1 -16 Z" fill="#2e7d32" />
-              <circle cx="-5" cy="-5" r="0.7" fill="#ffeaa7" />
-              <circle cx="-1" cy="-3" r="0.7" fill="#ffeaa7" />
-              <!-- Plump Strawberry 2 -->
-              <path d="M 9 0 C 3 0 2 -8 9 -13 C 16 -8 15 0 9 0 Z" fill="#e74c3c" />
-              <path d="M 9 -13 L 6 -16 L 9 -14.5 L 12 -16 Z" fill="#2e7d32" />
-              <!-- Glossy Blueberries -->
-              <circle cx="-11" cy="6" r="4.3" fill="#28527a" />
-              <circle cx="-12.2" cy="4.8" r="1.2" fill="#8ac4d0" />
-              <circle cx="17" cy="2" r="4" fill="#28527a" />
-              <circle cx="16" cy="1" r="1.1" fill="#8ac4d0" />
-              <!-- Edible Blossoms -->
-              <g transform="translate(2, 5)">
-                <circle cx="0" cy="0" r="4.8" fill="#ffffff" />
-                <circle cx="0" cy="0" r="1.8" fill="#f6bd60" />
-              </g>
-              <g transform="translate(12, 6)">
-                <circle cx="0" cy="0" r="4.2" fill="#fde2e4" />
-                <circle cx="0" cy="0" r="1.6" fill="#f6bd60" />
-              </g>
-            </g>
-
-            <!-- Bottom-Right Base Berry & Blossom Accent -->
-            <g transform="translate(${rxBase.toFixed(1)}, ${ryBase.toFixed(1)})">
-              <ellipse cx="10" cy="2" rx="6.5" ry="3.2" transform="rotate(20 10 2)" fill="#4f8a4b" />
-              <path d="M 2 2 C -4 2 -6 -6 2 -11 C 10 -6 8 2 2 2 Z" fill="#d93829" />
-              <path d="M 2 -11 L -1 -14 L 2 -12.5 L 5 -14 Z" fill="#2e7d32" />
-              <circle cx="-7" cy="3" r="4.2" fill="#28527a" />
-              <circle cx="-8" cy="2" r="1.1" fill="#8ac4d0" />
-              <circle cx="10" cy="3" r="4.2" fill="#ffffff" />
-              <circle cx="10" cy="3" r="1.6" fill="#f6bd60" />
+            <g transform="translate(${cx}, ${yTop - ry * 0.2})" stroke="#ffffff" stroke-width="1">
+              <circle cx="-20" cy="0" r="${ballRadius}" fill="#f48fb1" />
+              <circle cx="-10" cy="-5" r="${ballRadius}" fill="#fdd835" />
+              <circle cx="0" cy="-7" r="${ballRadius}" fill="#8e5cc2" />
+              <circle cx="10" cy="-5" r="${ballRadius}" fill="#43a047" />
+              <circle cx="20" cy="0" r="${ballRadius}" fill="#2878d0" />
             </g>
           `;
         }
@@ -600,7 +578,7 @@
         const fillingObj = FILLINGS.find((f) => f.id === state.fillingId) || FILLINGS[0];
 
         // 1. Dedication counter & Step 3 inline plaque box
-        el.dedicationCount.textContent = `${state.dedication.length} / 50`;
+        el.dedicationCount.textContent = `${state.dedication.length} / ${MAX_DEDICATION_LENGTH}`;
 
         if (el.cakePreviewBox && el.cakePreviewText) {
           el.cakePreviewBox.style.background = colorObj.hex;
@@ -626,8 +604,8 @@
         const dedicationText = state.dedication.trim();
         const topperTagNameText = document.getElementById("svgTopperNameText3D");
         if (topperTagNameText) {
-          const firstWord = dedicationText ? dedicationText.split(/[\s,!]+/).filter(Boolean).pop() : "Celebrate";
-          const label = firstWord || "Celebrate";
+          const firstWord = dedicationText ? dedicationText.split(/[\s,!]+/).filter(Boolean).pop() : "Happy Bday";
+          const label = firstWord || "Happy Bday";
           topperTagNameText.textContent = label.length > 11 ? label.slice(0, 10) + "…" : label;
         }
 
@@ -668,21 +646,18 @@
         const addonBerries = document.getElementById("gaddonBerries3D");
         const addonTopper = document.getElementById("gaddonTopper3D");
 
-        const hasPiping = state.addonIds.has("piping");
-        const hasBerries = state.addonIds.has("berries");
         const hasTopper = state.addonIds.has("topper");
+        const hasTopperBalls = state.addonIds.has("topper-balls");
 
-        if (addonPiping) addonPiping.style.display = hasPiping ? "block" : "none";
-        if (addonBerries) addonBerries.style.display = hasBerries ? "block" : "none";
+        if (addonPiping) addonPiping.style.display = "none";
+        if (addonBerries) addonBerries.style.display = hasTopperBalls ? "block" : "none";
         if (addonTopper) addonTopper.style.display = hasTopper ? "block" : "none";
 
         // 6. Toggle Floating Pointer Badges & Leader Lines
         togglePointerFeature("size", true);
         togglePointerFeature("icing", true);
         togglePointerFeature("topper", hasTopper);
-        togglePointerFeature("piping", hasPiping);
-        togglePointerFeature("ruffles", hasPiping);
-        togglePointerFeature("garnish", hasBerries);
+        togglePointerFeature("garnish", hasTopperBalls);
 
         // 7. Update Header Badge & Bottom Green Check Pills
         const previewSizeBadge = document.getElementById("previewSizeBadge");
@@ -721,7 +696,7 @@
 
         const addonsTotal = addons.reduce((sum, a) => sum + a.add, 0);
         const total = size.price + flavor.add + filling.add + addonsTotal;
-        const downpayment = total * 0.5;
+        const downpayment = state.customerType === "First-time Customer" ? total * 0.5 : 0;
         const balance = total - downpayment;
 
         return { size, flavor, filling, addons, color, total, downpayment, balance };
@@ -765,19 +740,34 @@
           "--------------------------------",
           `• Pickup Date: ${formatDisplayDate(state.pickupDate)}`,
           `• Time Slot: ${state.pickupTime || "Not selected"}`,
+          `• Customer Status: ${state.customerType || "Not selected"}`,
           `• Customer Name: ${state.customerName.trim() || "Not provided"}`,
-          `• Contact: ${state.customerContact.trim() || "Not provided"}`
+          `• Contact: ${state.customerContact.trim() || "Not provided"}`,
+          "• Inspo Design: Please send your inspiration photo in Messenger (optional)"
         ];
 
         if (state.notes.trim()) {
           lines.push(`• Notes / Allergens: ${state.notes.trim()}`);
         }
 
+        const isFirstTimeCustomer = state.customerType === "First-time Customer";
+        const isReturningCustomer = state.customerType === "Returning Customer";
+        const paymentLines = isFirstTimeCustomer
+          ? [
+              `50% DOWNPAYMENT: ${formatPHP(breakdown.downpayment)}`,
+              `50% BALANCE ON PICKUP: ${formatPHP(breakdown.balance)}`
+            ]
+          : isReturningCustomer
+            ? [
+                "DOWNPAYMENT: Not required for returning customers",
+                `FULL BALANCE ON PICKUP: ${formatPHP(breakdown.balance)}`
+              ]
+            : ["Select customer status to see payment details"];
+
         lines.push(
           "--------------------------------",
           `TOTAL ESTIMATE: ${formatPHP(breakdown.total)}`,
-          `50% DOWNPAYMENT: ${formatPHP(breakdown.downpayment)}`,
-          `50% BALANCE ON PICKUP: ${formatPHP(breakdown.balance)}`,
+          ...paymentLines,
           "--------------------------------",
           "Please confirm slot availability & payment details. Thank you!"
         );
@@ -822,18 +812,37 @@
           <div class="mb-1"><strong>Theme:</strong> ${escapeHtml(colorLabel)}</div>
           <div class="mb-1"><strong>Dedication:</strong> ${state.dedication.trim() ? `"${escapeHtml(state.dedication.trim())}"` : "None"}</div>
           <div class="mb-1"><strong>Pickup:</strong> ${escapeHtml(formatDisplayDate(state.pickupDate))}${state.pickupTime ? ` (${escapeHtml(state.pickupTime)})` : ""}</div>
+          <div class="mb-1"><strong>Customer Status:</strong> ${state.customerType ? escapeHtml(state.customerType) : "—"}</div>
           <div><strong>Customer:</strong> ${state.customerName.trim() ? escapeHtml(state.customerName.trim()) : "—"}${state.customerContact.trim() ? ` • ${escapeHtml(state.customerContact.trim())}` : ""}</div>
+          <div class="mt-1"><strong>Inspo Design:</strong> Send your photo in Messenger if available.</div>
         `;
 
         const totalFmt = formatPHP(b.total);
         const dpFmt = formatPHP(b.downpayment);
         const balFmt = formatPHP(b.balance);
+        const isFirstTimeCustomer = state.customerType === "First-time Customer";
+        const isReturningCustomer = state.customerType === "Returning Customer";
 
         el.totalPriceDisplay.textContent = totalFmt;
         el.downpaymentDisplay.textContent = dpFmt;
+        el.downpaymentLabel.textContent = isFirstTimeCustomer
+          ? "50% Downpayment (to reserve)"
+          : isReturningCustomer
+            ? "Downpayment (not required)"
+            : "Select customer status";
+        el.balanceLabel.textContent = isFirstTimeCustomer
+          ? "50% Balance upon pickup"
+          : isReturningCustomer
+            ? "Full balance upon pickup"
+            : "Payment due upon pickup";
         el.balanceDisplay.textContent = balFmt;
         el.mobileTotalDisplay.textContent = totalFmt;
         el.mobileDpDisplay.textContent = dpFmt;
+        el.mobileDpLabel.textContent = isFirstTimeCustomer
+          ? "50% DP"
+          : isReturningCustomer
+            ? "No downpayment"
+            : "Select status";
 
         el.messengerPreviewPre.textContent = buildMessengerText(b);
       }
@@ -866,10 +875,14 @@
           }
         });
 
+        el.customerType.classList.toggle("is-invalid", !state.customerType);
+        if (!state.customerType && !firstInvalid) firstInvalid = el.customerTypeFirst;
+
         if (firstInvalid) {
-          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          const invalidTarget = firstInvalid === el.customerTypeFirst ? el.customerType : firstInvalid;
+          invalidTarget.scrollIntoView({ behavior: "smooth", block: "center" });
           firstInvalid.focus({ preventScroll: true });
-          showAlert("warning", "Almost there!", "Please fill in your pickup date/time, name, and contact details before copying.");
+          showAlert("warning", "Almost there!", "Please fill in your pickup date/time, customer status, name, and contact details before copying.");
           return false;
         }
         return true;
@@ -940,6 +953,7 @@
         const payload = {
           name: state.customerName.trim(),
           contact: state.customerContact.trim(),
+          customerType: state.customerType,
           date: state.pickupDate,
           time: state.pickupTime,
           total: breakdown.total,
@@ -962,11 +976,9 @@
         button.textContent = "Saving...";
         try {
           await window.DamgDatabase.createRecord("order", payload);
-          showModuleToast("Cake order saved to Supabase");
-          location.hash = "#/orders";
+          showToast("Cake order saved to Supabase");
         } catch (error) {
-          showModuleToast(error.message);
-          if (error.message.includes("Sign in") || error.message.includes("Supabase is not configured")) openAuthDialog();
+          showToast(error.message);
         } finally {
           button.disabled = false;
           button.textContent = "Save Order to Database";
@@ -996,14 +1008,18 @@
         });
 
         // Flavor & Filling
-        el.flavorSelect.addEventListener("change", (e) => {
+        el.flavorOptions.addEventListener("change", (e) => {
+          if (e.target.name !== "flavor") return;
           state.flavorId = e.target.value;
+          syncSelectedCards(el.flavorOptions);
           updateCakePreview();
           renderSummary();
         });
 
-        el.fillingSelect.addEventListener("change", (e) => {
+        el.fillingOptions.addEventListener("change", (e) => {
+          if (e.target.name !== "filling") return;
           state.fillingId = e.target.value;
+          syncSelectedCards(el.fillingOptions);
           updateCakePreview();
           renderSummary();
         });
@@ -1043,14 +1059,15 @@
 
         // Dedication text & presets
         el.dedicationInput.addEventListener("input", (e) => {
-          state.dedication = e.target.value;
+          state.dedication = e.target.value.slice(0, MAX_DEDICATION_LENGTH);
+          e.target.value = state.dedication;
           updateCakePreview();
           renderSummary();
         });
 
         document.querySelectorAll(".chip-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            const preset = btn.dataset.preset;
+            const preset = btn.dataset.preset.slice(0, MAX_DEDICATION_LENGTH);
             state.dedication = preset;
             el.dedicationInput.value = preset;
             updateCakePreview();
@@ -1068,6 +1085,14 @@
         el.pickupTime.addEventListener("change", (e) => {
           state.pickupTime = e.target.value;
           e.target.classList.remove("is-invalid");
+          renderSummary();
+        });
+
+        el.customerType.addEventListener("change", (e) => {
+          if (e.target.name !== "customerType") return;
+          state.customerType = e.target.value;
+          el.customerType.classList.remove("is-invalid");
+          syncSelectedCards(el.customerType);
           renderSummary();
         });
 
@@ -1103,7 +1128,8 @@
           state.customColorNote = "";
           state.dedication = "";
           state.pickupDate = getLocalISODate(2);
-          state.pickupTime = "1:00 PM - 3:00 PM";
+          state.pickupTime = "1:00 PM - 2:00 PM";
+          state.customerType = "";
           state.customerName = "";
           state.customerContact = "";
           state.notes = "";
@@ -1112,16 +1138,20 @@
           el.dedicationInput.value = "";
           el.pickupDate.value = state.pickupDate;
           el.pickupTime.value = state.pickupTime;
+          el.customerType.querySelectorAll('input[name="customerType"]').forEach((radio) => {
+            radio.checked = false;
+          });
           el.customerName.value = "";
           el.customerContact.value = "";
           el.orderNotes.value = "";
           [el.pickupDate, el.pickupTime, el.customerName, el.customerContact].forEach((f) =>
             f.classList.remove("is-invalid")
           );
+          el.customerType.classList.remove("is-invalid");
           el.copyAlertContainer.innerHTML = "";
 
           renderSizes();
-          renderSelects();
+          renderSelections();
           renderAddons();
           renderColors();
           updateCakePreview();
@@ -1129,207 +1159,22 @@
         });
       }
 
-      function renderDashboard() {
-        document.getElementById("dashboardContent").innerHTML = `
-          <div class="dashboard-grid">
-            <section class="warm-card overflow-hidden">
-              <div class="dashboard-stats">
-                <div class="dashboard-stat">
-                  <div class="dashboard-stat-label">Today so far</div>
-                  <div class="dashboard-stat-value">₱244</div>
-                  <div class="dashboard-stat-change">↑ 135% <span class="text-warm-muted">vs last Monday</span></div>
-                </div>
-                <div class="dashboard-stat">
-                  <div class="dashboard-stat-label">Last 7 days</div>
-                  <div class="dashboard-stat-value">₱6,413</div>
-                  <div class="dashboard-stat-change">↑ 5.5% <span class="text-warm-muted">vs week before</span></div>
-                </div>
-                <div class="dashboard-stat">
-                  <div class="dashboard-stat-label">Orders today</div>
-                  <div class="dashboard-stat-value">6</div>
-                  <div class="dashboard-stat-change">↑ 200% <span class="text-warm-muted">vs last Monday</span></div>
-                </div>
-              </div>
-              <div class="p-3 p-md-4">
-                <div class="d-flex justify-content-between align-items-start mb-3">
-                  <div>
-                    <h2 class="h5 fw-bold mb-1">Sales studio</h2>
-                    <p class="small text-warm-muted mb-0">₱212,216 in this range · +28% on the same stretch before</p>
-                  </div>
-                  <div class="chart-range" aria-label="Chart range">
-                    <button type="button" class="active">12M</button><button type="button">6M</button><button type="button">30D</button><button type="button">7D</button>
-                  </div>
-                </div>
-                <div class="sales-chart">
-                  <svg viewBox="0 0 900 260" preserveAspectRatio="none" aria-label="Revenue chart">
-                    <defs>
-                      <linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#4d9fe1" stop-opacity=".48"/>
-                        <stop offset="100%" stop-color="#4d9fe1" stop-opacity=".04"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M0 220 C90 205 120 176 180 180 S280 125 330 145 S420 72 480 96 S580 55 620 74 S710 25 760 52 S830 20 900 38 L900 260 L0 260 Z" fill="url(#areaFill)"/>
-                    <path d="M0 220 C90 205 120 176 180 180 S280 125 330 145 S420 72 480 96 S580 55 620 74 S710 25 760 52 S830 20 900 38" fill="none" stroke="#63b9ed" stroke-width="3"/>
-                  </svg>
-                </div>
-              </div>
-            </section>
-            <div class="d-flex flex-column gap-3">
-              <section class="warm-card p-3 p-md-4">
-                <div class="d-flex justify-content-between">
-                  <div><h2 class="h5 fw-bold mb-1">November goal</h2><p class="small text-warm-muted mb-0">29 days to go</p></div>
-                  <button class="btn btn-sm btn-outline-secondary" type="button" data-edit-goal>Edit goal</button>
-                </div>
-                <div class="d-flex align-items-center gap-3 mt-3">
-                  <div class="rounded-circle d-grid place-items-center" style="width:92px;height:92px;background:conic-gradient(#63b9ed 1%,rgba(99,185,237,.12) 0);border:10px solid rgba(99,185,237,.08)">
-                    <strong>1%</strong>
-                  </div>
-                  <div class="small flex-grow-1">
-                    <div class="d-flex justify-content-between border-bottom py-1"><span class="text-warm-muted">Booked</span><strong>₱244</strong></div>
-                    <div class="d-flex justify-content-between border-bottom py-1"><span class="text-warm-muted">Daily pace</span><strong>₱792</strong></div>
-                    <div class="d-flex justify-content-between py-1"><span class="text-warm-muted">October</span><strong>₱24,677</strong></div>
-                  </div>
-                </div>
-              </section>
-              <section class="warm-card p-3 p-md-4">
-                <div class="d-flex justify-content-between"><div><h2 class="h5 fw-bold mb-1">Live store</h2><p class="small text-warm-muted mb-0">Visitors right now</p></div><a class="small" href="#/analytics">Visitors</a></div>
-                <div class="d-flex align-items-end gap-2 mt-3"><strong style="font-size:2.2rem">34</strong><span class="text-warm-muted pb-2">on the site</span></div>
-                <div class="d-flex justify-content-between small mt-2"><span class="text-warm-muted">Carts open</span><strong>7</strong></div>
-              </section>
-            </div>
-          </div>
-          <div class="dashboard-subgrid">
-            <section class="warm-card p-3 p-md-4">
-              <div class="d-flex justify-content-between mb-3"><div><h2 class="h5 fw-bold mb-1">Packing queue</h2><p class="small text-warm-muted mb-0">3 orders paid and waiting</p></div><a class="small" href="#/orders">Board</a></div>
-              ${[
-                ["SM","Sofia Moreno","DG-49959 · 2 items","₱750"],
-                ["YM","Yara Moreno","DG-49958 · 2 items","₱1,240"],
-                ["JH","June Hart","DG-49957 · 2 items","₱670"]
-              ].map(r => `<div class="d-flex align-items-center gap-2 border-bottom py-2"><span class="rounded-circle d-grid place-items-center" style="width:34px;height:34px;background:#183d62">${r[0]}</span><div class="small flex-grow-1"><strong>${r[1]}</strong><div class="text-warm-muted">${r[2]}</div></div><strong class="small">${r[3]}</strong><button class="btn btn-sm btn-outline-secondary pack-btn">Packed</button></div>`).join("")}
-            </section>
-            <section class="warm-card p-3 p-md-4">
-              <div class="d-flex justify-content-between mb-3"><div><h2 class="h5 fw-bold mb-1">Running low</h2><p class="small text-warm-muted mb-0">Ingredients below reorder point</p></div><a class="small" href="#/products">Stock</a></div>
-              ${[["Butter","0 left · reorder at 40"],["Chocolate","9 left · reorder at 20"],["Sprinkles","12 left · reorder at 25"],["Flowers","18 left · reorder at 30"]].map(r=>`<div class="d-flex align-items-center gap-2 border-bottom py-2"><div class="small flex-grow-1"><strong>${r[0]}</strong><div class="text-warm-muted">${r[1]}</div></div><button class="btn btn-sm btn-outline-secondary restock-btn">Restock</button></div>`).join("")}
-            </section>
-            <section class="warm-card p-3 p-md-4">
-              <h2 class="h5 fw-bold mb-1">Where sales came from</h2><p class="small text-warm-muted mb-3">Last 30 days · ₱23,515</p>
-              ${[["Facebook","64%","₱15,007"],["Messenger","15%","₱3,518"],["In store","4%","₱875"],["Wholesale","17%","₱4,115"]].map(r=>`<div class="d-flex justify-content-between border-bottom py-2 small"><span>${r[0]}</span><span class="text-warm-muted">${r[1]}</span><strong>${r[2]}</strong></div>`).join("")}
-            </section>
-          </div>
-          <section class="warm-card p-3 p-md-4 mt-3">
-            <div class="d-flex justify-content-between mb-3"><div><h2 class="h5 fw-bold mb-1">Latest orders</h2><p class="small text-warm-muted mb-0">Click a row to open it</p></div><a class="small" href="#/orders">View all →</a></div>
-            <div class="table-responsive">
-              <table class="module-table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Placed</th><th>Total</th><th>Status</th></tr></thead>
-              <tbody>${[
-                ["DG-49961","Elijah Brennan","1 cake","1 h ago","₱390","Awaiting payment"],
-                ["DG-49960","Sofia Moreno","2 items","2 h ago","₱750","Packed"],
-                ["DG-49959","Yara Moreno","2 items","3 h ago","₱1,240","Shipped"],
-                ["DG-49958","June Hart","1 cake","Yesterday","₱670","Delivered"]
-              ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><strong>${r[4]}</strong></td><td><span class="status-badge ${r[5]==="Delivered"?"success":r[5]==="Awaiting payment"?"warning":""}">${r[5]}</span></td></tr>`).join("")}</tbody></table>
-            </div>
-          </section>
-        `;
-      }
-
-      function renderModule(route) {
-        const titles = {
-          orders:"Orders", products:"Products", analytics:"Analytics", customers:"Customers",
-          finances:"Finances", invoices:"Invoices", discounts:"Discounts", chats:"Chats",
-          email:"Email", settings:"Settings", help:"Help center"
-        };
-        const title = titles[route] || "Dashboard";
-        const content = document.getElementById("moduleContent");
-        let body = "";
-        if (route === "orders") {
-          body = `<table class="module-table"><thead><tr><th>Order</th><th>Customer</th><th>Pickup</th><th>Total</th><th>Status</th></tr></thead><tbody>${[
-            ["DG-49961","Elijah Brennan","Dec 3","₱390","Awaiting payment"],["DG-49960","Sofia Moreno","Dec 3","₱750","Packed"],["DG-49959","Yara Moreno","Dec 4","₱1,240","Shipped"]
-          ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="status-badge">${r[4]}</span></td></tr>`).join("")}</tbody></table>`;
-        } else if (route === "products") {
-          body = `<table class="module-table"><thead><tr><th>Product</th><th>Type</th><th>Stock</th><th>Price</th><th>Status</th></tr></thead><tbody>${[
-            ["Solo Bento Cake","Bento","Unlimited","₱200","Active"],["Special Bento Cake","Bento","Unlimited","₱250","Active"],["4-inch Custom Round","Round","Unlimited","₱250","Active"],["6-inch Custom Round","Round","Unlimited","₱600","Active"],["Cupcakes","Cupcakes","Unlimited","₱300","Active"],["Cake Combo","Combo","Unlimited","₱400","Active"]
-          ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="status-badge success">${r[4]}</span></td></tr>`).join("")}</tbody></table>`;
-        } else if (route === "analytics") {
-          body = `<div class="row g-3"><div class="col-md-4"><div class="warm-card p-3"><div class="text-warm-muted small">Conversion</div><div class="fs-2 fw-bold">2.5%</div></div></div><div class="col-md-4"><div class="warm-card p-3"><div class="text-warm-muted small">Average order</div><div class="fs-2 fw-bold">₱785</div></div></div><div class="col-md-4"><div class="warm-card p-3"><div class="text-warm-muted small">Store visitors</div><div class="fs-2 fw-bold">34</div></div></div></div><div class="warm-card p-4 mt-3"><h2 class="h5">Traffic overview</h2><div class="sales-chart" style="height:300px"><svg viewBox="0 0 900 260" preserveAspectRatio="none"><path d="M0 210 C100 190 150 220 230 170 S370 130 450 150 S610 70 700 95 S820 35 900 60" fill="none" stroke="#63b9ed" stroke-width="3"/></svg></div></div>`;
-        } else if (route === "customers") {
-          body = `<table class="module-table"><thead><tr><th>Customer</th><th>Contact</th><th>Orders</th><th>Spent</th><th>Last order</th></tr></thead><tbody>${[
-            ["Sofia Moreno","Messenger","4","₱2,940","Today"],["Elijah Brennan","0917 555 1234","3","₱1,710","Today"],["Yara Moreno","yara@email.com","2","₱1,240","Yesterday"],["June Hart","June H.","1","₱670","Nov 28"]
-          ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}</tbody></table>`;
-        } else if (route === "invoices") {
-          body = `<table class="module-table"><thead><tr><th>Invoice</th><th>Customer</th><th>Due</th><th>Amount</th><th>Status</th></tr></thead><tbody>${[
-            ["INV-1042","Sofia Moreno","Dec 3","₱750","Paid"],["INV-1041","Elijah Brennan","Dec 3","₱390","Open"],["INV-1040","Yara Moreno","Dec 4","₱1,240","Sent"]
-          ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td><span class="status-badge ${r[4]==="Paid"?"success":""}">${r[4]}</span></td></tr>`).join("")}</tbody></table>`;
-        } else if (route === "chats") {
-          body = `<div class="row g-3"><div class="col-md-4">${[
-            ["Sofia Moreno","My cake is ready?","2m"],["Yara Moreno","Sent inspiration photos","18m"],["June Hart","Thank you!","1h"]
-          ].map(r=>`<div class="warm-card p-3 mb-2"><strong>${r[0]}</strong><div class="small text-warm-muted">${r[1]}</div><div class="small text-warm-muted mt-1">${r[2]}</div></div>`).join("")}</div><div class="col-md-8"><div class="warm-card p-4"><h2 class="h5">Sofia Moreno</h2><div class="p-3 rounded-3 mb-2" style="background:rgba(99,185,237,.12);max-width:75%">Is my 6-inch cake ready for pickup tomorrow?</div><div class="ms-auto p-3 rounded-3" style="background:#204a72;max-width:75%">Yes! Pickup is confirmed for 1:00 PM to 3:00 PM.</div><input class="form-control mt-4" placeholder="Write a reply..."></div></div></div>`;
-        } else if (route === "email") {
-          body = `<table class="module-table"><thead><tr><th>Subject</th><th>Recipient</th><th>Type</th><th>Sent</th></tr></thead><tbody><tr><td><strong>Pickup reminder</strong></td><td>Sofia Moreno</td><td>Reminder</td><td>Today, 9:12 AM</td></tr><tr><td><strong>Order confirmed</strong></td><td>Elijah Brennan</td><td>Confirmation</td><td>Yesterday</td></tr></tbody></table>`;
-        } else if (route === "settings") {
-          body = `<div class="warm-card p-4"><h2 class="h5">Store settings</h2><div class="row g-3 mt-1"><div class="col-md-6"><label class="form-label">Store name</label><input class="form-control" name="storeName" value="DAM'G Delights"></div><div class="col-md-6"><label class="form-label">Currency</label><select class="form-select" name="currency"><option>PHP — Philippine Peso</option></select></div><div class="col-md-6"><label class="form-label">Downpayment</label><input class="form-control" name="downpaymentPercent" type="number" value="50"></div><div class="col-md-6"><label class="form-label">Lead time</label><input class="form-control" name="leadTime" value="2 days"></div></div><button class="btn btn-terracotta mt-3" type="button">Save changes</button></div>`;
-        } else if (route === "help") {
-          body = `<div class="warm-card p-4"><h2 class="h5">Help center</h2><div class="mt-3"><div class="border-bottom py-3"><strong>How do I confirm a cake order?</strong><div class="small text-warm-muted mt-1">Open Orders, review payment and pickup details, then update the order status.</div></div><div class="border-bottom py-3"><strong>How do I restock ingredients?</strong><div class="small text-warm-muted mt-1">Use the Restock action in the dashboard Running low panel.</div></div><div class="py-3"><strong>How does the cake builder work?</strong><div class="small text-warm-muted mt-1">Choose a cake, customize it, enter pickup details, and copy the Messenger summary.</div></div></div></div>`;
-        } else if (route === "finances") {
-          body = `<div class="dashboard-stats warm-card"><div class="dashboard-stat"><div class="dashboard-stat-label">Gross sales</div><div class="dashboard-stat-value">₱212k</div></div><div class="dashboard-stat"><div class="dashboard-stat-label">Net sales</div><div class="dashboard-stat-value">₱198k</div></div><div class="dashboard-stat"><div class="dashboard-stat-label">Refunded</div><div class="dashboard-stat-value">₱14k</div></div></div>`;
-        } else if (route === "discounts") {
-          body = `<table class="module-table"><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Used</th><th>Status</th></tr></thead><tbody><tr><td><strong>SWEET10</strong></td><td>Percentage</td><td>10%</td><td>12</td><td><span class="status-badge success">Active</span></td></tr><tr><td><strong>CAKE500</strong></td><td>Fixed amount</td><td>₱500</td><td>4</td><td><span class="status-badge">Scheduled</span></td></tr></tbody></table>`;
-        } else {
-          body = `<div class="warm-card p-4">No module content.</div>`;
-        }
-        content.innerHTML = `
-          <div class="module-toolbar"><div><h2>${title}</h2><p class="small text-warm-muted mb-0">${title} workspace</p></div><button class="btn btn-terracotta btn-sm" type="button" data-module-action>${route === "products" ? "Add product" : route === "orders" ? "New order" : "Create"}</button></div>
-          <div class="warm-card p-3 p-md-4">${body}</div>
-          <div id="savedRecords" class="mt-3"></div>
-        `;
-      }
-
-      function showModuleToast(message) {
-        document.querySelector(".module-toast")?.remove();
+      function showToast(message) {
+        document.querySelector(".app-toast")?.remove();
         const toast = document.createElement("div");
-        toast.className = "module-toast";
+        toast.className = "app-toast";
         toast.textContent = message;
         document.body.appendChild(toast);
         window.setTimeout(() => toast.remove(), 3200);
       }
 
       function updateDatabaseAccount(user) {
-        databaseUser = user;
-        const status = document.getElementById("databaseStatus");
-        const button = document.getElementById("authButton");
-        const avatar = document.getElementById("sidebarAvatar");
-        const configured = Boolean(window.DamgDatabase?.isConfigured());
-
-        if (status) {
-          status.textContent = !configured
-            ? "Database not configured"
-            : user
-              ? `Connected · ${user.email}`
-              : "Not signed in";
-        }
-        if (button) button.textContent = user ? "Sign out" : configured ? "Sign in" : "Set up database";
-        if (avatar && user?.email) avatar.textContent = user.email.slice(0, 2).toUpperCase();
-        if (user) hydrateModuleRecords((location.hash.replace("#/", "") || "dashboard").toLowerCase());
-      }
-
-      function openAuthDialog() {
-        const dialog = document.getElementById("authDialog");
-        const configured = Boolean(window.DamgDatabase?.isConfigured());
-        document.getElementById("authSetupHint").textContent = configured
-          ? "Sign in to save and access your store data from any device."
-          : "First create a Supabase project, run supabase/schema.sql, then add your project URL and anon key to supabase-config.js. See SUPABASE_SETUP.md.";
-        document.getElementById("authMessage").textContent = "";
-        document.getElementById("authDialogTitle").textContent = authMode === "signin" ? "Sign in" : "Create account";
-        document.getElementById("authSubmitButton").textContent = authMode === "signin" ? "Sign in" : "Create account";
-        document.getElementById("authModeButton").textContent = authMode === "signin" ? "Create account" : "Back to sign in";
-        if (!dialog.open) {
-          if (typeof dialog.showModal === "function") dialog.showModal();
-          else dialog.setAttribute("open", "");
-        }
+        el.saveCakeOrderBtn.hidden = !user;
       }
 
       async function initializeDatabase() {
         if (!window.DamgDatabase) {
           updateDatabaseAccount(null);
-          showModuleToast("Database module failed to load. Reload the page and check the script files.");
           return;
         }
         window.DamgDatabase.subscribe(updateDatabaseAccount);
@@ -1338,349 +1183,27 @@
           updateDatabaseAccount(result.user);
         } catch (error) {
           updateDatabaseAccount(null);
-          showModuleToast(error.message);
+          showToast(error.message);
         }
       }
-
-      function getModuleDialogFields(route) {
-        const field = (label, name, type = "text", value = "", options = "") =>
-          `<div class="mb-3"><label class="form-label small">${label}</label>${type === "select"
-            ? `<select class="form-select" name="${name}" required>${options}</select>`
-            : `<input class="form-control" name="${name}" type="${type}" value="${value}" required />`}</div>`;
-
-        switch (route) {
-          case "orders":
-            return field("Customer name", "name") + field("Pickup date", "date", "date") +
-              field("Order total (PHP)", "total", "number", "200") +
-              field("Status", "status", "select", "", `<option>Awaiting payment</option><option>Packed</option><option>Shipped</option><option>Delivered</option>`);
-          case "products":
-            return field("Product name", "name") + field("Product type", "type") +
-              field("Price (PHP)", "price", "number", "200") + field("Stock", "stock", "text", "Unlimited");
-          case "customers":
-            return field("Customer name", "name") + field("Messenger or mobile", "contact") +
-              field("Email", "email", "email");
-          case "analytics":
-            return field("Report name", "name") + field("Date range", "range", "select", "", `<option>Last 7 days</option><option>Last 30 days</option><option>Last 12 months</option>`) +
-              field("Metric", "metric", "select", "", `<option>Revenue</option><option>Orders</option><option>Visitors</option><option>Conversion</option>`);
-          case "finances":
-            return field("Transaction name", "name") + field("Amount (PHP)", "amount", "number") +
-              field("Type", "type", "select", "", `<option>Sale</option><option>Expense</option><option>Refund</option>`);
-          case "invoices":
-            return field("Customer name", "name") + field("Due date", "date", "date") +
-              field("Amount (PHP)", "amount", "number");
-          case "discounts":
-            return field("Discount code", "code") + field("Value", "value") +
-              field("Status", "status", "select", "", `<option>Active</option><option>Scheduled</option><option>Expired</option>`);
-          case "chats":
-            return field("Customer name", "name") + field("Message", "message") +
-              field("Channel", "channel", "select", "", `<option>Messenger</option><option>Facebook</option><option>SMS</option>`);
-          case "email":
-            return field("Recipient", "recipient", "email") + field("Subject", "subject") +
-              `<div class="mb-3"><label class="form-label small">Message</label><textarea class="form-control" name="message" rows="4" required></textarea></div>`;
-          default:
-            return field("Name", "name") + `<div class="mb-3"><label class="form-label small">Details</label><textarea class="form-control" name="details" rows="3"></textarea></div>`;
-        }
-      }
-
-      function openModuleDialog(route) {
-        const dialog = document.getElementById("moduleDialog");
-        const title = document.getElementById("moduleDialogTitle");
-        const submit = document.getElementById("moduleDialogSubmit");
-        const labels = {
-          orders:"New order", products:"Add product", customers:"Add customer", analytics:"Create report",
-          finances:"Record transaction", invoices:"Create invoice", discounts:"Create discount",
-          chats:"New conversation", email:"Compose email"
-        };
-        title.textContent = labels[route] || "Create";
-        submit.textContent = labels[route] || "Create";
-        document.getElementById("moduleDialogBody").innerHTML = getModuleDialogFields(route);
-        dialog.dataset.route = route;
-        if (typeof dialog.showModal === "function") dialog.showModal();
-        else dialog.setAttribute("open", "");
-      }
-
-      function recordTypeForRoute(route) {
-        const types = {
-          orders: "order",
-          products: "product",
-          customers: "customer",
-          analytics: "report",
-          finances: "transaction",
-          invoices: "invoice",
-          discounts: "discount",
-          chats: "conversation",
-          email: "email",
-          settings: "setting"
-        };
-        return types[route];
-      }
-
-      function renderRecordCells(route, payload, id) {
-        const safe = (value) => escapeHtml(String(value ?? ""));
-        if (route === "orders") {
-          const number = "DG-" + String(id || "NEW").slice(0, 6).toUpperCase();
-          return `<td><strong>${number}</strong></td><td>${safe(payload.name)}</td><td>${safe(payload.date)}</td><td>₱${Number(payload.total || 0).toLocaleString()}</td><td><span class="status-badge">${safe(payload.status)}</span></td>`;
-        }
-        if (route === "products") {
-          return `<td><strong>${safe(payload.name)}</strong></td><td>${safe(payload.type)}</td><td>${safe(payload.stock)}</td><td>₱${Number(payload.price || 0).toLocaleString()}</td><td><span class="status-badge success">Active</span></td>`;
-        }
-        if (route === "customers") {
-          return `<td><strong>${safe(payload.name)}</strong></td><td>${safe(payload.contact || payload.email)}</td><td>0</td><td>₱0</td><td>New</td>`;
-        }
-        if (route === "invoices") {
-          const number = "INV-" + String(id || "NEW").slice(0, 6).toUpperCase();
-          return `<td><strong>${number}</strong></td><td>${safe(payload.name)}</td><td>${safe(payload.date)}</td><td>₱${Number(payload.amount || 0).toLocaleString()}</td><td><span class="status-badge">Open</span></td>`;
-        }
-        if (route === "discounts") {
-          return `<td><strong>${safe(payload.code)}</strong></td><td>Custom</td><td>${safe(payload.value)}</td><td>0</td><td><span class="status-badge success">${safe(payload.status)}</span></td>`;
-        }
-        return "";
-      }
-
-      function addRecordCard(record) {
-        const container = document.getElementById("savedRecords");
-        if (!container || container.querySelector(`[data-record-id="${CSS.escape(record.id)}"]`)) return;
-        const payload = record.payload;
-        const title = payload.name || payload.code || payload.subject || payload.recipient || payload.message || record.type;
-        const details = Object.entries(payload)
-          .filter(([key]) => key !== "name")
-          .map(([key, value]) => `${key}: ${String(value)}`)
-          .join(" · ");
-        container.insertAdjacentHTML("afterbegin", `
-          <div class="warm-card p-3 mb-2" data-record-id="${escapeHtml(record.id)}">
-            <strong>${escapeHtml(String(title))}</strong>
-            <div class="small text-warm-muted">${escapeHtml(details)}</div>
-          </div>
-        `);
-      }
-
-      async function hydrateModuleRecords(route) {
-        const recordType = recordTypeForRoute(route);
-        if (!recordType || !window.DamgDatabase?.isConfigured() || !databaseUser) return;
-        try {
-          const records = await window.DamgDatabase.listRecords(recordType);
-          if ((location.hash.replace("#/", "") || "dashboard").toLowerCase() !== route) return;
-          const table = document.querySelector("#moduleContent table.module-table tbody");
-          if (table) {
-            records.slice().reverse().forEach((record) => {
-              if (table.querySelector(`[data-record-id="${CSS.escape(record.id)}"]`)) return;
-              const cells = renderRecordCells(route, record.payload, record.id);
-              if (cells) table.insertAdjacentHTML("afterbegin", `<tr data-record-id="${escapeHtml(record.id)}">${cells}</tr>`);
-            });
-          } else {
-            records.forEach(addRecordCard);
-          }
-        } catch (error) {
-          showModuleToast(error.message);
-        }
-      }
-
-      async function addCreatedModuleItem(route, formData) {
-        const recordType = recordTypeForRoute(route);
-        if (!recordType) throw new Error("This section does not support saved records yet.");
-
-        const payload = Object.fromEntries(formData.entries());
-        ["total", "price", "amount"].forEach((key) => {
-          if (payload[key] !== undefined) payload[key] = Number(payload[key]);
-        });
-        const record = await window.DamgDatabase.createRecord(recordType, payload);
-        const table = document.querySelector("#moduleContent table.module-table tbody");
-        const cells = renderRecordCells(route, payload, record.id);
-        if (table && cells) {
-          table.insertAdjacentHTML("afterbegin", `<tr data-record-id="${escapeHtml(record.id)}">${cells}</tr>`);
-        } else {
-          addRecordCard(record);
-        }
-        showModuleToast("Saved to Supabase");
-      }
-
-      function routeApp() {
-        const route = (location.hash.replace("#/", "") || "dashboard").toLowerCase();
-        const openDialog = document.getElementById("moduleDialog");
-        if (openDialog?.open && typeof openDialog.close === "function") openDialog.close();
-        const dashboard = document.getElementById("dashboardView");
-        const module = document.getElementById("moduleView");
-        const builder = document.getElementById("cakeBuilderView");
-        [dashboard,module,builder].forEach(v => v.classList.remove("active"));
-        document.querySelectorAll("[data-route]").forEach(a => a.classList.toggle("active", a.dataset.route === route));
-        const mobileBar = document.getElementById("mobileBottomBar");
-        if (mobileBar) mobileBar.style.display = route === "cake-builder" ? "" : "none";
-        const routeNames = {dashboard:"Dashboard",orders:"Orders",products:"Products",analytics:"Analytics",customers:"Customers",finances:"Finances",invoices:"Invoices",discounts:"Discounts",chats:"Chats",email:"Email","cake-builder":"Cake Builder",settings:"Settings",help:"Help center"};
-        document.querySelector(".dashboard-greeting").textContent = route === "dashboard" ? "Good morning, DAM'G Delights" : routeNames[route] || "DAM'G Delights";
-        document.querySelector(".dashboard-date").innerHTML = `${routeNames[route] || "Workspace"} <span class="mx-1">•</span> <span id="dashboardDate"></span>`;
-        const date = document.getElementById("dashboardDate");
-        if (date) date.textContent = new Intl.DateTimeFormat("en-PH",{weekday:"long",month:"long",day:"numeric"}).format(new Date());
-        if (route === "dashboard") { dashboard.classList.add("active"); renderDashboard(); }
-        else if (route === "cake-builder") builder.classList.add("active");
-        else {
-          module.classList.add("active");
-          renderModule(route);
-          hydrateModuleRecords(route);
-        }
-      }
-
-      window.addEventListener("hashchange", routeApp);
 
       function init() {
         const minDate = getLocalISODate(0);
         const defaultPickup = getLocalISODate(2);
-        const dashboardDate = document.getElementById("dashboardDate");
-        if (dashboardDate) {
-          dashboardDate.textContent = new Intl.DateTimeFormat("en-PH", {
-            weekday: "long",
-            month: "long",
-            day: "numeric"
-          }).format(new Date());
-        }
         el.pickupDate.min = minDate;
         el.pickupDate.value = defaultPickup;
         state.pickupDate = defaultPickup;
 
-        el.pickupTime.value = "1:00 PM - 3:00 PM";
-        state.pickupTime = "1:00 PM - 3:00 PM";
+        el.pickupTime.value = "1:00 PM - 2:00 PM";
+        state.pickupTime = "1:00 PM - 2:00 PM";
 
         renderSizes();
-        renderSelects();
+        renderSelections();
         renderAddons();
         renderColors();
         updateCakePreview();
         renderSummary();
         bindEvents();
-        routeApp();
-        document.addEventListener("click", (event) => {
-          const rangeButton = event.target.closest(".chart-range button");
-          if (rangeButton) {
-            rangeButton.parentElement.querySelectorAll("button").forEach((button) => button.classList.remove("active"));
-            rangeButton.classList.add("active");
-          }
-          const packButton = event.target.closest(".pack-btn");
-          if (packButton) {
-            packButton.textContent = "Done";
-            packButton.disabled = true;
-            packButton.classList.add("text-success");
-          }
-          const restockButton = event.target.closest(".restock-btn");
-          if (restockButton) {
-            restockButton.textContent = "Restocked";
-            restockButton.disabled = true;
-          }
-          const editGoal = event.target.closest("[data-edit-goal]");
-          if (editGoal) {
-            const value = prompt("Set monthly sales goal", "24000");
-            if (value && Number(value) > 0) editGoal.textContent = "₱" + Number(value).toLocaleString();
-          }
-          const searchButton = event.target.closest("[data-open-search]");
-          if (searchButton) {
-            const term = prompt("Search DAM'G Delights");
-            if (term) {
-              const routes = ["dashboard","orders","products","analytics","customers","finances","invoices","discounts","chats","email","cake-builder","settings","help"];
-              const match = routes.find((route) => route.includes(term.toLowerCase())) || "dashboard";
-              location.hash = "#/" + match;
-            }
-          }
-          const saveSettings = event.target.closest(".warm-card button.btn-terracotta");
-          if (saveSettings && location.hash === "#/settings") {
-            const fields = Array.from(document.querySelectorAll("#moduleContent .warm-card input, #moduleContent .warm-card select"));
-            const payload = Object.fromEntries(fields.map((field) => [field.name, field.value]));
-            window.DamgDatabase.createRecord("setting", payload)
-              .then(() => showModuleToast("Settings saved to Supabase"))
-              .catch((error) => showModuleToast(error.message));
-          }
-          const moduleAction = event.target.closest("[data-module-action]");
-          if (moduleAction) {
-            const route = (location.hash.replace("#/", "") || "dashboard").toLowerCase();
-            openModuleDialog(route);
-          }
-          if (event.target.closest("[data-close-module-dialog]")) {
-            const dialog = document.getElementById("moduleDialog");
-            if (typeof dialog.close === "function") dialog.close();
-            else dialog.removeAttribute("open");
-          }
-        });
-
-        document.getElementById("moduleForm").addEventListener("submit", async (event) => {
-          event.preventDefault();
-          const dialog = document.getElementById("moduleDialog");
-          const route = dialog.dataset.route || "dashboard";
-          const formData = new FormData(event.currentTarget);
-          const submit = document.getElementById("moduleDialogSubmit");
-          const originalLabel = submit.textContent;
-          submit.disabled = true;
-          submit.textContent = "Saving...";
-          try {
-            await addCreatedModuleItem(route, formData);
-            if (typeof dialog.close === "function") dialog.close();
-            else dialog.removeAttribute("open");
-            event.currentTarget.reset();
-          } catch (error) {
-            showModuleToast(error.message);
-          } finally {
-            submit.disabled = false;
-            submit.textContent = originalLabel;
-          }
-        });
-
-        document.getElementById("authButton").addEventListener("click", async () => {
-          if (!databaseUser) {
-            authMode = "signin";
-            openAuthDialog();
-            return;
-          }
-          try {
-            await window.DamgDatabase.signOut();
-            showModuleToast("Signed out");
-          } catch (error) {
-            showModuleToast(error.message);
-          }
-        });
-
-        document.getElementById("authModeButton").addEventListener("click", () => {
-          authMode = authMode === "signin" ? "signup" : "signin";
-          openAuthDialog();
-        });
-
-        document.querySelectorAll("[data-close-auth-dialog]").forEach((button) => {
-          button.addEventListener("click", () => {
-            const dialog = document.getElementById("authDialog");
-            if (typeof dialog.close === "function") dialog.close();
-            else dialog.removeAttribute("open");
-          });
-        });
-
-        document.getElementById("authForm").addEventListener("submit", async (event) => {
-          event.preventDefault();
-          const message = document.getElementById("authMessage");
-          const submit = document.getElementById("authSubmitButton");
-          const email = document.getElementById("authEmail").value.trim();
-          const password = document.getElementById("authPassword").value;
-          submit.disabled = true;
-          message.textContent = authMode === "signin" ? "Signing in..." : "Creating account...";
-          message.className = "small text-warm-muted";
-          try {
-            if (authMode === "signin") {
-              await window.DamgDatabase.signIn(email, password);
-              document.getElementById("authDialog").close();
-              showModuleToast("Signed in and connected to Supabase");
-              routeApp();
-            } else {
-              const result = await window.DamgDatabase.signUp(email, password);
-              if (result.session) {
-                document.getElementById("authDialog").close();
-                showModuleToast("Account created and signed in");
-                routeApp();
-              } else {
-                message.textContent = "Account created. Check your email to confirm it, then sign in.";
-                message.className = "small text-success";
-              }
-            }
-          } catch (error) {
-            message.textContent = error.message;
-            message.className = "small text-danger";
-          } finally {
-            submit.disabled = false;
-          }
-        });
-
         initializeDatabase();
       }
 

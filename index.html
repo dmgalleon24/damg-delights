@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DAM'G Delights — Bento &amp; Customized Cakes</title>
+  <title>DAM'G Delights — Custom Cake Builder</title>
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
     rel="stylesheet"
@@ -13,110 +13,26 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <aside class="dashboard-sidebar" aria-label="Primary navigation">
-    <div class="sidebar-brand">
-      <a class="sidebar-logo" href="#/dashboard" aria-label="DAM'G Delights home">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M12 3.5C12 3.5 15.5 6.7 15.5 10C15.5 12 14 13.5 12 13.5C10 13.5 8.5 12 8.5 10C8.5 6.7 12 3.5 12 3.5Z" fill="#d8ecff"/>
-        <path d="M4.5 14.5C4.5 12.6 6 11 7.9 11H16.1C18 11 19.5 12.6 19.5 14.5V18.5C19.5 19.6 18.6 20.5 17.5 20.5H6.5C5.4 20.5 4.5 19.6 4.5 18.5V14.5Z" fill="#f7fbff"/>
-      </svg>
-      </a>
-      <span>DAM'G</span>
-    </div>
-    <button class="sidebar-search" type="button" data-open-search>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-      Search
-    </button>
-    <nav class="sidebar-nav" aria-label="Dashboard sections">
-      <div class="sidebar-group-label">Shop</div>
-      <a class="sidebar-icon" href="#/dashboard" data-route="dashboard">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
-        <span>Dashboard</span>
-      </a>
-      <a class="sidebar-icon" href="#/orders" data-route="orders">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h14l-1 13H6L5 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
-        <span>Orders</span><span class="nav-badge">3</span>
-      </a>
-      <a class="sidebar-icon" href="#/products" data-route="products">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 8 4-8 4-8-4 8-4Z"/><path d="m4 7v10l8 4 8-4V7"/><path d="m12 11v10"/></svg>
-        <span>Products</span><span class="nav-badge">6</span>
-      </a>
-      <a class="sidebar-icon" href="#/analytics" data-route="analytics">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
-        <span>Analytics</span>
-      </a>
-      <a class="sidebar-icon" href="#/customers" data-route="customers">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2.7-7 6-7s6 3 6 7"/><circle cx="18" cy="9" r="2"/><path d="M17 14c2.5.3 4 2.4 4 5"/></svg>
-        <span>Customers</span>
-      </a>
-      <div class="sidebar-group-label">Money</div>
-      <a class="sidebar-icon" href="#/finances" data-route="finances"><span style="width:21px;text-align:center">$</span><span>Finances</span></a>
-      <a class="sidebar-icon" href="#/invoices" data-route="invoices">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg>
-        <span>Invoices</span>
-      </a>
-      <a class="sidebar-icon" href="#/discounts" data-route="discounts">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 12 12 20 4 12V4h8l8 8Z"/><circle cx="8" cy="8" r="1"/></svg>
-        <span>Discounts</span>
-      </a>
-      <div class="sidebar-group-label">Talk</div>
-      <a class="sidebar-icon" href="#/chats" data-route="chats">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"/></svg>
-        <span>Chats</span><span class="nav-badge">3</span>
-      </a>
-      <a class="sidebar-icon" href="#/email" data-route="email">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-        <span>Email</span><span class="nav-badge">2</span>
-      </a>
-      <a class="sidebar-icon" href="#/cake-builder" data-route="cake-builder">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
-        <span>Cake Builder</span>
-      </a>
-      <a class="sidebar-icon" href="#/settings" data-route="settings">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.8 1.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-2.6V20a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L7.6 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 6.4 14H6v-2.6h.4A1.7 1.7 0 0 0 8 10.4a1.7 1.7 0 0 0-.3-1.9L7.6 8l1.8-1.8.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 12.4 5v-.2H15V5a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 8l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2V14h-.2a1.7 1.7 0 0 0-1.6 1Z"/></svg>
-        <span>Settings</span>
-      </a>
-      <a class="sidebar-icon" href="#/help" data-route="help">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.7 1.8c-1.1.8-1.5 1.2-1.5 2.2M12 16.5v.1"/></svg>
-        <span>Help center</span>
-      </a>
-    </nav>
-    <div class="sidebar-account">
-      <div class="sidebar-avatar" id="sidebarAvatar">DG</div>
-      <div class="database-status" id="databaseStatus">Database not configured</div>
-      <button type="button" class="sidebar-auth-button" id="authButton">Connect / sign in</button>
-    </div>
-  </aside>
-
-  <div class="dashboard-main">
-    <header class="dashboard-topbar">
-      <div class="container-fluid d-flex align-items-center justify-content-between">
+  <header class="builder-header">
+    <div class="container">
+      <div class="builder-header-content">
+        <img
+          src="./assets/logo.jpg"
+          class="builder-logo"
+          width="96"
+          height="96"
+          alt="DAM'G Delights — Art of Cakes logo"
+        />
         <div>
-          <h1 class="dashboard-greeting">Good morning, DAM'G Delights</h1>
-          <div class="dashboard-date">Cake Builder <span class="mx-1">•</span> <span id="dashboardDate">Today</span></div>
-        </div>
-        <div class="topbar-actions">
-          <a class="topbar-icon" href="#sizeOptionsGrid" aria-label="Search menu">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
-          </a>
-          <button class="topbar-icon" type="button" aria-label="Notifications">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z"/><path d="M10 21h4"/></svg>
-          </button>
-          <a class="topbar-icon primary" href="#/cake-builder" aria-label="Start a custom cake">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-          </a>
+          <p class="builder-brand mb-1">DAM'G DELIGHTS</p>
+          <h1 class="h2 fw-bold mb-1">Custom Cake Builder</h1>
+          <p class="mb-0">Design your cake, review your order, and send it to us on Messenger.</p>
         </div>
       </div>
-    </header>
-
-  <section id="dashboardView" class="app-view active">
-    <main class="container" id="dashboardContent"></main>
-  </section>
-  <section id="moduleView" class="app-view">
-    <main class="container" id="moduleContent"></main>
-  </section>
-  <section id="cakeBuilderView" class="app-view">
-  <main class="container">
+    </div>
+  </header>
+  <section id="cakeBuilderView" class="app-view active">
+  <main class="container py-4">
     <div class="row g-4">
       <!-- Left Column: Menu & Custom Builder -->
       <div class="col-lg-7">
@@ -148,16 +64,16 @@
 
             <div class="row g-3">
               <div class="col-12 col-sm-6">
-                <label for="flavorSelect" class="form-label fw-semibold small">Cake Flavor</label>
-                <select id="flavorSelect" class="form-select">
+                <span class="form-label fw-semibold small d-block">Cake Flavor</span>
+                <div id="flavorOptions" class="selection-grid" role="radiogroup" aria-label="Cake flavor">
                   <!-- Populated by JS -->
-                </select>
+                </div>
               </div>
               <div class="col-12 col-sm-6">
-                <label for="fillingSelect" class="form-label fw-semibold small">Filling</label>
-                <select id="fillingSelect" class="form-select">
+                <span class="form-label fw-semibold small d-block">Filling</span>
+                <div id="fillingOptions" class="selection-grid" role="radiogroup" aria-label="Cake filling">
                   <!-- Populated by JS -->
-                </select>
+                </div>
               </div>
             </div>
 
@@ -166,7 +82,7 @@
               <div class="d-flex flex-column gap-2" id="addonsContainer">
                 <!-- Populated by JS -->
               </div>
-            </div>
+              </div>
           </section>
 
           <!-- Step 3: Icing Color & Dedication -->
@@ -189,7 +105,7 @@
                   type="text"
                   id="customColorInput"
                   class="form-control form-control-sm"
-                  placeholder="Optional: specify shade or theme details (e.g., Sage green with tiny daisies)"
+                  placeholder="Optional: specify a shade or theme (e.g., sky blue or red roses)"
                   maxlength="80"
                 />
               </div>
@@ -200,14 +116,14 @@
                 <label for="dedicationInput" class="form-label fw-semibold small mb-0">
                   Custom Cake Dedication Text
                 </label>
-                <span id="dedicationCount" class="small text-warm-muted">0 / 50</span>
+                <span id="dedicationCount" class="small text-warm-muted">0 / 30</span>
               </div>
               <input
                 type="text"
                 id="dedicationInput"
                 class="form-control"
                 placeholder="e.g., Happy 25th Birthday, Mia!"
-                maxlength="50"
+                maxlength="30"
               />
               <div class="d-flex flex-wrap gap-1 mt-2">
                 <button type="button" class="chip-btn" data-preset="Happy Birthday!">Happy Birthday!</button>
@@ -253,12 +169,34 @@
                 </label>
                 <select id="pickupTime" class="form-select" required>
                   <option value="">Select time slot...</option>
-                  <option value="10:00 AM - 12:00 PM">10:00 AM - 12:00 PM</option>
-                  <option value="1:00 PM - 3:00 PM">1:00 PM - 3:00 PM</option>
-                  <option value="3:00 PM - 5:00 PM">3:00 PM - 5:00 PM</option>
-                  <option value="5:00 PM - 7:00 PM">5:00 PM - 7:00 PM</option>
+                  <option value="8:00 AM - 9:00 AM">8:00 AM - 9:00 AM</option>
+                  <option value="9:00 AM - 10:00 AM">9:00 AM - 10:00 AM</option>
+                  <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                  <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                  <option value="12:00 PM - 1:00 PM">12:00 PM - 1:00 PM</option>
+                  <option value="1:00 PM - 2:00 PM">1:00 PM - 2:00 PM</option>
+                  <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+                  <option value="3:00 PM - 4:00 PM">3:00 PM - 4:00 PM</option>
+                  <option value="4:00 PM - 5:00 PM">4:00 PM - 5:00 PM</option>
                 </select>
                 <div class="invalid-feedback">Please select a pickup time slot.</div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <span id="customerStatusLabel" class="form-label fw-semibold small d-block">
+                  Customer Status <span class="text-danger">*</span>
+                </span>
+                <div id="customerType" class="selection-grid customer-status-options" role="radiogroup" aria-labelledby="customerStatusLabel">
+                  <label class="selection-card">
+                    <input id="customerTypeFirst" class="selection-radio visually-hidden" type="radio" name="customerType" value="First-time Customer" required />
+                    <span class="selection-card-content"><span class="fw-semibold">First-time Customer</span></span>
+                  </label>
+                  <label class="selection-card">
+                    <input id="customerTypeReturning" class="selection-radio visually-hidden" type="radio" name="customerType" value="Returning Customer" required />
+                    <span class="selection-card-content"><span class="fw-semibold">Returning Customer</span></span>
+                  </label>
+                </div>
+                <div class="invalid-feedback">Please select your customer status.</div>
               </div>
 
               <div class="col-12 col-sm-6">
@@ -286,6 +224,10 @@
                   required
                 />
                 <div class="invalid-feedback">Please enter a mobile number or Messenger contact.</div>
+              </div>
+
+              <div class="col-12">
+                <p class="small text-warm-muted mb-0">Have an inspiration photo? Please send it in Messenger with your order.</p>
               </div>
 
               <div class="col-12">
@@ -325,12 +267,6 @@
                 <line id="line-topper" class="pointer-line" x1="252" y1="24" x2="210" y2="30" />
                 <circle id="dot-topper" class="pointer-dot" cx="210" cy="30" r="2.6" />
 
-                <line id="line-piping" class="pointer-line" x1="252" y1="78" x2="225" y2="92" />
-                <circle id="dot-piping" class="pointer-dot" cx="225" cy="92" r="2.6" />
-
-                <line id="line-ruffles" class="pointer-line" x1="86" y1="145" x2="112" y2="145" />
-                <circle id="dot-ruffles" class="pointer-dot" cx="112" cy="145" r="2.6" />
-
                 <line id="line-icing" class="pointer-line" x1="268" y1="138" x2="242" y2="138" />
                 <circle id="dot-icing" class="pointer-dot" cx="242" cy="138" r="2.6" />
 
@@ -345,23 +281,15 @@
               </span>
               <span id="badgeTopper" class="cake-badge badge-topper">
                 <span class="cake-badge-check">✓</span>
-                <span>Custom Acrylic Topper</span>
-              </span>
-              <span id="badgePiping" class="cake-badge badge-piping">
-                <span class="cake-badge-check">✓</span>
-                <span>Vintage Lambeth Piping</span>
-              </span>
-              <span id="badgeRuffles" class="cake-badge badge-ruffles">
-                <span class="cake-badge-check">✓</span>
-                <span>Vintage Ruffles</span>
+                <span>Happy Birthday Cake Topper</span>
               </span>
               <span id="badgeIcing" class="cake-badge badge-icing active">
                 <span class="cake-badge-check">✓</span>
-                <span id="labelBadgeIcing">Warm Ivory</span>
+                <span id="labelBadgeIcing">White</span>
               </span>
               <span id="badgeGarnish" class="cake-badge badge-garnish">
                 <span class="cake-badge-check">✓</span>
-                <span>Fresh Berries &amp; Flowers</span>
+                <span>Cake Topper Balls</span>
               </span>
 
               <!-- 3D Isometric Cake Vector -->
@@ -458,9 +386,9 @@
               </svg>
               <div class="cake-interior-details">
                 <span class="cake-interior-eyebrow">Inside your cake</span>
-                <strong id="previewFlavorLabel">Vanilla Bean Sponge</strong>
-                <span>Filling: <strong id="previewFillingLabel">Whipped Vanilla Buttercream</strong></span>
-                <span class="cake-theme-note" id="previewThemeLabel">Warm Ivory buttercream finish</span>
+                <strong id="previewFlavorLabel">Vanilla Chiffon</strong>
+                <span>Filling: <strong id="previewFillingLabel">Chocolate</strong></span>
+                <span class="cake-theme-note" id="previewThemeLabel">White buttercream finish</span>
               </div>
             </div>
 
@@ -472,7 +400,7 @@
               </span>
               <span class="badge bg-subtle-success text-success border border-success-subtle rounded-pill px-2 py-1 small d-flex align-items-center gap-1">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
-                <span id="pillColorName">Warm Ivory</span>
+                <span id="pillColorName">White</span>
               </span>
               <span class="badge bg-subtle-success text-success border border-success-subtle rounded-pill px-2 py-1 small align-items-center gap-1" id="pillAddonIndicator" style="display: none !important;">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
@@ -507,12 +435,12 @@
 
               <div class="dp-box">
                 <div class="d-flex justify-content-between align-items-center">
-                  <span class="fw-semibold small">50% Downpayment (to reserve)</span>
-                  <span id="downpaymentDisplay" class="fw-bold" style="color: var(--accent-terracotta-dark);">₱100</span>
+                  <span id="downpaymentLabel" class="fw-semibold small">Select customer status</span>
+                  <span id="downpaymentDisplay" class="fw-bold" style="color: var(--accent-terracotta-dark);">₱0</span>
                 </div>
                 <div class="d-flex justify-content-between align-items-center mt-1 small text-warm-muted">
-                  <span>50% Balance upon pickup</span>
-                  <span id="balanceDisplay">₱100</span>
+                  <span id="balanceLabel">Payment due upon pickup</span>
+                  <span id="balanceDisplay">₱200</span>
                 </div>
               </div>
             </div>
@@ -528,7 +456,7 @@
               </svg>
               <span>Copy Order Summary for Messenger</span>
             </button>
-            <button type="button" id="saveCakeOrderBtn" class="btn btn-outline-secondary w-100 mt-2">
+            <button type="button" id="saveCakeOrderBtn" class="btn btn-outline-secondary w-100 mt-2" hidden>
               Save Order to Database
             </button>
 
@@ -576,7 +504,52 @@
     </div>
   </main>
   </section>
-  </div>
+
+  <section class="portfolio-section" aria-labelledby="portfolioTitle">
+    <div class="container">
+      <div class="portfolio-heading">
+        <div>
+          <p class="builder-brand mb-1">MADE WITH LOVE</p>
+          <h2 id="portfolioTitle" class="h3 fw-bold mb-1">A little cake inspiration</h2>
+          <p class="text-warm-muted mb-0">A few of our cakes and treats, made for your special moments.</p>
+        </div>
+      </div>
+      <div class="product-gallery">
+        <figure class="gallery-card">
+          <img src="./assets/gallery/1.jpg" width="768" height="1024" loading="lazy" alt="Pink birthday cake decorated with piped rosettes and green leaves" />
+          <figcaption>Floral birthday cakes</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="./assets/gallery/2.jpg" width="768" height="1024" loading="lazy" alt="White cake decorated with pink buttercream flowers" />
+          <figcaption>Pink floral designs</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="./assets/gallery/3.jpg" width="768" height="1024" loading="lazy" alt="Chocolate cake with piped rosettes and chocolate lattice" />
+          <figcaption>Chocolate favourites</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="./assets/gallery/4.jpg" width="768" height="1024" loading="lazy" alt="White celebration cake served with matching cupcakes" />
+          <figcaption>Bento and cupcake sets</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="./assets/gallery/5.jpg" width="768" height="1024" loading="lazy" alt="Pink celebration cake surrounded by matching cupcakes" />
+          <figcaption>Celebration sets</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="./assets/gallery/7.jpg" width="768" height="1024" loading="lazy" alt="Heart-shaped cake with red piping and ribbon decorations" />
+          <figcaption>Heart-shaped designs</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="./assets/gallery/8.jpg" width="768" height="1024" loading="lazy" alt="Chocolate cake topped with cherries and piped cream" />
+          <figcaption>Classic chocolate</figcaption>
+        </figure>
+        <figure class="gallery-card">
+          <img src="./assets/gallery/11.jpg" width="768" height="1024" loading="lazy" alt="Vanilla celebration cake with yellow-frosted cupcakes in a box" />
+          <figcaption>Cake and cupcake boxes</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
   <!-- Mobile Sticky Summary Bar -->
   <div class="mobile-bottom-bar d-lg-none" id="mobileBottomBar">
@@ -586,7 +559,7 @@
           Total: <strong id="mobileTotalDisplay" class="text-dark">₱200</strong>
         </div>
         <div class="small" style="color: var(--accent-terracotta-dark); font-weight: 600; line-height: 1.2;">
-          50% DP: <span id="mobileDpDisplay">₱100</span>
+          <span id="mobileDpLabel">Select status</span>: <span id="mobileDpDisplay">₱0</span>
         </div>
       </div>
       <div class="d-flex gap-2">
@@ -599,45 +572,6 @@
       </div>
     </div>
   </div>
-
-  <dialog id="moduleDialog" class="module-dialog">
-    <form id="moduleForm">
-      <div class="module-dialog-header">
-        <h2 id="moduleDialogTitle" class="h5 mb-0">Create</h2>
-        <button type="button" class="module-dialog-close" data-close-module-dialog aria-label="Close">&times;</button>
-      </div>
-      <div class="module-dialog-body" id="moduleDialogBody"></div>
-      <div class="module-dialog-footer">
-        <button type="button" class="btn btn-sm btn-outline-secondary" data-close-module-dialog>Cancel</button>
-        <button type="submit" class="btn btn-sm btn-terracotta" id="moduleDialogSubmit">Create</button>
-      </div>
-    </form>
-  </dialog>
-
-  <dialog id="authDialog" class="module-dialog">
-    <form id="authForm">
-      <div class="module-dialog-header">
-        <h2 id="authDialogTitle" class="h5 mb-0">Sign in</h2>
-        <button type="button" class="module-dialog-close" data-close-auth-dialog aria-label="Close">&times;</button>
-      </div>
-      <div class="module-dialog-body">
-        <p id="authSetupHint" class="small text-warm-muted"></p>
-        <div class="mb-3">
-          <label for="authEmail" class="form-label small">Email</label>
-          <input id="authEmail" class="form-control" type="email" autocomplete="email" required />
-        </div>
-        <div class="mb-3">
-          <label for="authPassword" class="form-label small">Password</label>
-          <input id="authPassword" class="form-control" type="password" autocomplete="current-password" minlength="6" required />
-        </div>
-        <div id="authMessage" class="small" role="status" aria-live="polite"></div>
-      </div>
-      <div class="module-dialog-footer">
-        <button type="button" class="btn btn-sm btn-outline-secondary" id="authModeButton">Create account</button>
-        <button type="submit" class="btn btn-sm btn-terracotta" id="authSubmitButton">Sign in</button>
-      </div>
-    </form>
-  </dialog>
 
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
